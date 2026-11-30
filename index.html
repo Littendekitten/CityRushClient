@@ -17,7 +17,7 @@
     .hero{padding:42px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.hero h2{font-size:clamp(30px,5vw,46px);margin:7px 0}.hero p{margin:0;max-width:560px;color:var(--muted)}.build-tag{padding:8px 11px;border:1px solid #4b3b20;color:#f5ce75;background:#3a2b152e;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
     .section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 14px}.section-heading h3{margin:0;font-size:17px}.section-heading span{color:var(--muted);font-size:12px}
     .instance-toolbar{display:flex;align-items:center;gap:12px}.instance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.instance-card{border:1px solid var(--line);border-radius:18px;padding:17px;background:linear-gradient(145deg,#182235,#111722);min-width:0}.instance-card.selected{border-color:#e9b64e;box-shadow:0 0 0 1px #e9b64e55,0 12px 32px #0004}.instance-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.instance-icon{font-size:23px}.instance-kind{padding:4px 8px;border:1px solid #3a4963;border-radius:999px;color:#c5d0e1;font-size:10px;font-weight:900;letter-spacing:.1em}.instance-card h4{font-size:17px;margin:0 0 5px;overflow-wrap:anywhere}.instance-card p{color:var(--muted);font-size:12px;margin:0 0 15px}.instance-actions{display:flex;gap:8px}.instance-actions button{padding:8px 10px;font-size:12px}.instance-actions .select-instance{flex:1}.instance-selected-tag{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.1em}.empty-instances{grid-column:1/-1;padding:24px;border:1px dashed #3a4963;border-radius:16px;color:var(--muted);text-align:center}.instance-dialog{width:min(480px,calc(100% - 28px));border:1px solid var(--line);border-radius:20px;padding:24px;background:#141d2b;color:var(--text);box-shadow:0 24px 80px #000a}.instance-dialog::backdrop{background:#02050bcc;backdrop-filter:blur(4px)}.instance-dialog h3{margin:0 0 6px}.dialog-field{display:grid;gap:7px;margin:16px 0}.dialog-field label{font-size:12px;font-weight:800;color:#cbd5e4}.dialog-field input,.dialog-field select{width:100%;border:1px solid #35445e;border-radius:10px;background:#0d1420;color:var(--text);padding:11px;font:inherit}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
-    .mods-panel{padding:20px;border:1px solid var(--line);border-radius:18px;background:#121927}.mods-top{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-bottom:14px}.mods-top h3{margin:0 0 3px}.mod-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;border-top:1px solid #253149}.mod-row h4{margin:0 0 3px;font-size:14px}.mod-row p{margin:0;color:var(--muted);font-size:12px}.switch{width:48px;height:28px;border-radius:99px;background:#39465c;padding:3px;border:0;flex:none;transition:background .16s}.switch:after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .16s}.switch[aria-checked="true"]{background:#d99c29}.switch[aria-checked="true"]:after{transform:translateX(20px)}.disabled-note{color:var(--muted);font-size:13px;padding:9px 0}
+    .mods-panel{padding:20px;border:1px solid var(--line);border-radius:18px;background:#121927}.mods-top{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-bottom:14px}.mods-top h3{margin:0 0 3px}.mod-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;border-top:1px solid #253149}.mod-row h4{margin:0 0 3px;font-size:14px}.mod-row p{margin:0;color:var(--muted);font-size:12px}.switch{width:48px;height:28px;border-radius:99px;background:#39465c;padding:3px;border:0;flex:none;transition:background .16s}.switch:after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .16s}.switch[aria-checked="false"]{background:#d99c29}.switch[aria-checked="false"]:after{transform:translateX(20px)}.disabled-note{color:var(--muted);font-size:13px;padding:9px 0}
     .launch-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:20px}.launch-row .muted{font-size:12px}.launch-button{min-width:220px;padding:15px 22px;font-size:15px}.footer-note{margin-top:24px;color:#77859c;font-size:11px}
     #game-shell{position:fixed;inset:0;background:#05070b;z-index:10;display:flex;flex-direction:column}#gamebar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#111827;border-bottom:1px solid #30394b;flex:none}#gamebar strong{font-size:12px;letter-spacing:.13em}#gamebar span{font-size:11px;color:var(--muted)}#game-frame{width:100%;height:calc(100% - 48px);border:0;background:#151923;flex:1}
     @media(max-width:900px){.instance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -30,6 +30,10 @@
     .volume-controls{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:10px}.volume-controls input[type=number]{width:100%;min-width:0;border:1px solid #35445e;border-radius:9px;padding:7px 8px;background:#0d1420;color:var(--text);font:inherit;font-size:12px}.mod-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid #28354b;font-size:11px;color:#c5d0e1}
     .mod-options[hidden]{display:none}.mod-options input[type=range]{width:min(150px,45%);accent-color:#e9b64e}.mod-options select{background:#0d1420;border:1px solid #35445e;color:#eef3fb;border-radius:8px;padding:5px 8px;font:inherit}.mod-options button{padding:5px 9px;border-radius:8px;background:#26334a;border:1px solid #3a4963;color:#fff;font-size:11px}
     .switch:disabled{opacity:.35;cursor:not-allowed}.mod-dependency{font-size:10px;color:#f0c46c}
+    .mod-library-intro{margin:0 0 14px;padding:12px 14px;border:1px solid #35445e;border-radius:12px;color:#c5d0e1;background:#0d1522;font-size:12px}
+    .mod-download{border:1px solid #4a5d7b;border-radius:8px;padding:5px 9px;background:#1a2a3f;color:#e8f2ff;font-size:10px;font-weight:800;white-space:nowrap}
+    .mod-download.installed{border-color:#397e65;background:#123327;color:#9be2bf}.mod-download:disabled{opacity:.5;cursor:wait}
+    .mod-library-status{display:block;font-size:10px;color:#9ba8bd;margin-top:5px}.mod-library-status.installed{color:#86dcb0}
     .character-panel{margin-top:16px;padding:18px;border:1px solid #29364d;border-radius:16px;background:linear-gradient(145deg,#172235,#101722)}
     .character-panel h3{margin:0 0 5px}.character-panel p{margin:0 0 14px;color:var(--muted);font-size:12px}.character-panel.character-disabled{opacity:.72}.character-panel select:disabled{opacity:.48;cursor:not-allowed}
     .character-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -68,8 +72,8 @@
     </header>
 
     <section class="hero">
-      <div><div class="eyebrow">YOUR CITY. YOUR INSTANCE.</div><h2>Ready to rush?</h2><p>Choose the clean vanilla game, or boot MangoMod and pick the mods you want in your session.</p></div>
-      <div class="build-tag">CITYRUSH v0.1 · CLIENT v0.7.5</div>
+      <div><div class="eyebrow">YOUR CITY. YOUR INSTANCE.</div><h2>Ready to rush?</h2><p>Vanilla uses the untouched game file. MangoMod applies selected downloadable runtime mixins without editing that file.</p></div>
+      <div class="build-tag">CITYRUSH v0.2 · CLIENT v0.9.0 · MIXIN RUNTIME</div>
     </section>
 
     <div class="section-heading">
@@ -80,25 +84,28 @@
 
     <div class="section-heading"><h3>2. MangoMod mods</h3><span id="mods-count">0 enabled</span></div>
     <section class="mods-panel hidden" id="mods-panel">
-      <div class="mods-top"><div><h3>Mod manager</h3><div class="muted" style="font-size:12px">Every mod toggle and option is saved separately to this MangoMod instance.</div></div><span class="build-tag">MANGOMOD</span></div>
+      <div class="mods-top"><div><h3>Mod manager</h3><div class="muted" style="font-size:12px">Download modules to your account, then toggle runtime mixins per instance. Original game HTML is never changed on disk.</div></div><span class="build-tag">MANGOMOD</span></div>
+      <div class="mod-library-intro">Download a mod to your account, then enable or disable it for this instance. Enabled modules are applied as reversible runtime mixins when you launch MangoMod. The original game HTML is never edited on disk.</div>
       <div class="mod-grid">
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-translations.png" alt="BetterTranslations icon"><div class="mod-content"><div class="mod-head"><h4>BetterTranslations</h4><button class="switch" id="mod-translations" role="switch" aria-label="Enable BetterTranslations" aria-checked="true"></button></div><p>Keeps the game in English from its very first frame; the base game text is English too.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/ctrl-shift-lock.png" alt="CtrlShiftLock icon"><div class="mod-content"><div class="mod-head"><h4>CtrlShiftLock</h4><button class="switch" id="mod-ctrl-lock" role="switch" aria-label="Enable CtrlShiftLock" aria-checked="true"></button></div><p>Press Ctrl for a Roblox-style shoulder lock. Your avatar faces the camera direction; Shift still sprints.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-view.png" alt="BetterView icon"><div class="mod-content"><div class="mod-head"><h4>BetterView</h4><button class="switch" id="mod-better-view" role="switch" aria-label="Enable BetterView" aria-checked="true"></button></div><p>Use the scroll wheel or hold your zoom keys to move between first-person and a capped third-person distance. Look vertically up and down like Minecraft.</p><div class="mod-options" id="better-view-options"><span>Zoom in</span><button id="better-view-zoom-in-key" type="button">I</button><span>Zoom out</span><button id="better-view-zoom-out-key" type="button">O</button></div></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-cursor-capture.png" alt="BetterCursorCapture icon"><div class="mod-content"><div class="mod-head"><h4>BetterCursorCapture</h4><button class="switch" id="mod-better-cursor" role="switch" aria-label="Enable BetterCursorCapture" aria-checked="true"></button></div><p>Hold the right mouse button to look around without browser context menus.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/cursor-capture.png" alt="CursorCapture icon"><div class="mod-content"><div class="mod-head"><h4>CursorCapture</h4><button class="switch" id="mod-cursor-capture" role="switch" aria-label="Enable CursorCapture" aria-checked="true"></button></div><p>Captures the cursor when you click the game. Click again to recapture after ESC.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-esc.png" alt="BetterESC icon"><div class="mod-content"><div class="mod-head"><h4>BetterESC</h4><button class="switch" id="mod-better-esc" role="switch" aria-label="Enable BetterESC" aria-checked="true"></button></div><p>Lets ESC release the cursor, but only when CursorCapture is enabled.<br><span id="better-esc-dependency" class="mod-dependency">Requires CursorCapture.</span></p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/unquieted.png" alt="Unquieted icon"><div class="mod-content"><div class="mod-head"><h4>Unquieted</h4><button class="switch" id="mod-unquieted" role="switch" aria-label="Enable Unquieted" aria-checked="true"></button></div><p>Original ambient background music with your own volume and toggle key.</p><div class="mod-options" id="unquieted-options"><label for="unquieted-volume">Volume <strong id="unquieted-volume-label">25%</strong></label><div class="volume-controls"><input id="unquieted-volume" type="range" autocomplete="off" min="0" max="100" step="1" value="25"><input id="unquieted-volume-number" type="number" autocomplete="off" min="0" max="100" step="1" value="25" aria-label="Music volume percentage"></div><span>Music key</span><button id="unquieted-keybind" type="button">M</button></div></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-graphics.png" alt="BetterGraphics icon"><div class="mod-content"><div class="mod-head"><h4>BetterGraphics</h4><button class="switch" id="mod-better-graphics" role="switch" aria-label="Enable BetterGraphics" aria-checked="true"></button></div><p>Adds a unified character model pass, architectural detailing, improved shadows, tone mapping and texture filtering. No separate character-detail addon is needed.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/character-mod.svg" alt="CharacterMod icon"><div class="mod-content"><div class="mod-head"><h4>CharacterMod</h4><button class="switch" id="mod-character-mod" role="switch" aria-label="Enable CharacterMod" aria-checked="true"></button></div><p>Customize your own character per instance. Requires BetterGraphics.</p><span id="character-mod-dependency" class="mod-dependency">Requires BetterGraphics.</span></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-animations.png" alt="BetterAnimations icon"><div class="mod-content"><div class="mod-head"><h4>BetterAnimations</h4><button class="switch" id="mod-better-animations" role="switch" aria-label="Enable BetterAnimations" aria-checked="true"></button></div><p>Improves player movement, idle breathing, jumps, pedestrians and interaction motion.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-hud.png" alt="BetterHUD icon"><div class="mod-content"><div class="mod-head"><h4>BetterHUD</h4><button class="switch" id="mod-better-hud" role="switch" aria-label="Enable BetterHUD" aria-checked="true"></button></div><p>Rebuilds the in-game HUD with glass panels, clearer status hierarchy and stronger contrast.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/more-cut-scenes.png" alt="MoreCutScenes icon"><div class="mod-content"><div class="mod-head"><h4>MoreCutScenes</h4><button class="switch" id="mod-more-cut-scenes" role="switch" aria-label="Enable MoreCutScenes" aria-checked="true"></button></div><p>Plays an unskippable door-opening and walk-through cinematic when entering each building.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/more-sfx.png" alt="MoreSFX icon"><div class="mod-content"><div class="mod-head"><h4>MoreSFX</h4><button class="switch" id="mod-more-sfx" role="switch" aria-label="Enable MoreSFX" aria-checked="true"></button></div><p>Adds layered sound effects for footsteps, jumps, pickups, interactions, collisions, missions and building entries.</p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/world-slicer.png" alt="WorldSlicer icon"><div class="mod-content"><div class="mod-head"><h4>WorldSlicer</h4><button class="switch" id="mod-world-slicer" role="switch" aria-label="Enable WorldSlicer" aria-checked="true"></button></div><p>Controls how many procedural world cells are kept around your player.</p><div class="mod-options" id="world-slicer-options"><label for="world-slicer-radius">Loaded radius</label><select id="world-slicer-radius"><option value="1">1 cell · Fast</option><option value="2">2 cells · Balanced</option><option value="3">3 cells · Far</option></select></div></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-maps.svg" alt="BetterMaps icon"><div class="mod-content"><div class="mod-head"><h4>BetterMaps</h4><button class="switch" id="mod-better-maps" role="switch" aria-label="Enable BetterMaps" aria-checked="true"></button></div><p>Resize the minimap, open a larger map, and toggle a blue ground arrow towards your active quest. Requires WorldSlicer.</p><span id="better-maps-dependency" class="mod-dependency">Requires WorldSlicer.</span><div class="mod-options" id="better-maps-options"><div class="map-options"><label for="better-maps-scale">Minimap scale <strong id="better-maps-scale-label">100%</strong></label><input id="better-maps-scale" type="range" min="70" max="160" step="5" value="100"><span>Open map key</span><button id="better-maps-map-key" type="button">N</button><span>Quest arrow</span><label><input id="better-maps-arrow-enabled" type="checkbox" checked> Enabled</label><span>Arrow toggle key</span><button id="better-maps-arrow-key" type="button">G</button></div></div></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-slices.png" alt="BetterSlices icon"><div class="mod-content"><div class="mod-head"><h4>BetterSlices</h4><button class="switch" id="mod-better-slices" role="switch" aria-label="Enable BetterSlices" aria-checked="true"></button></div><p>Uses camera-frustum culling to skip drawing streamed cells outside your view.<br><span id="better-slices-dependency" class="mod-dependency">Requires WorldSlicer.</span></p></div></article>
-        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/frames-unlocker.png" alt="FramesUnlocker icon"><div class="mod-content"><div class="mod-head"><h4>FramesUnlocker</h4><button class="switch" id="mod-frames-unlocker" role="switch" aria-label="Enable FramesUnlocker" aria-checked="true"></button></div><p>Choose a frame-update cap. Unlimited uses the browser's native display refresh rate.</p><div class="mod-options" id="frames-options"><label for="frames-cap">Frame cap</label><select id="frames-cap"><option value="30">30 FPS</option><option value="45">45 FPS</option><option value="60">60 FPS</option><option value="75">75 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="144">144 FPS</option><option value="165">165 FPS</option><option value="240">240 FPS</option><option value="0">Unlimited</option></select></div></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.2/mod-assets/no-cam-stretch.svg" alt="NoCamStretch icon"><div class="mod-content"><div class="mod-head"><h4>NoCamStretch <span class="build-tag">v0.2 only</span></h4><button class="switch" id="mod-no-cam-stretch" role="switch" aria-label="Enable NoCamStretch" aria-checked="false"></button></div><p>Corrects the v0.2 camera projection and canvas sizing across iframe, resize and fullscreen changes. Only available for CityRush v0.2.</p></div></article>
+
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-translations.png" alt="BetterTranslations icon"><div class="mod-content"><div class="mod-head"><h4>BetterTranslations</h4><button class="switch" id="mod-translations" role="switch" aria-label="Enable BetterTranslations" aria-checked="false"></button></div><p>Keeps the game in English from its very first frame; the base game text is English too.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/ctrl-shift-lock.png" alt="CtrlShiftLock icon"><div class="mod-content"><div class="mod-head"><h4>CtrlShiftLock</h4><button class="switch" id="mod-ctrl-lock" role="switch" aria-label="Enable CtrlShiftLock" aria-checked="false"></button></div><p>Press Ctrl for a Roblox-style shoulder lock. Your avatar faces the camera direction; Shift still sprints.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-view.png" alt="BetterView icon"><div class="mod-content"><div class="mod-head"><h4>BetterView</h4><button class="switch" id="mod-better-view" role="switch" aria-label="Enable BetterView" aria-checked="false"></button></div><p>Use the scroll wheel or hold your zoom keys to move between first-person and a capped third-person distance. Look vertically up and down like Minecraft.</p><div class="mod-options" id="better-view-options"><span>Zoom in</span><button id="better-view-zoom-in-key" type="button">I</button><span>Zoom out</span><button id="better-view-zoom-out-key" type="button">O</button></div></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-cursor-capture.png" alt="BetterCursorCapture icon"><div class="mod-content"><div class="mod-head"><h4>BetterCursorCapture</h4><button class="switch" id="mod-better-cursor" role="switch" aria-label="Enable BetterCursorCapture" aria-checked="false"></button></div><p>Hold the right mouse button to look around without browser context menus.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/cursor-capture.png" alt="CursorCapture icon"><div class="mod-content"><div class="mod-head"><h4>CursorCapture</h4><button class="switch" id="mod-cursor-capture" role="switch" aria-label="Enable CursorCapture" aria-checked="false"></button></div><p>Captures the cursor when you click the game. Click again to recapture after ESC.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-esc.png" alt="BetterESC icon"><div class="mod-content"><div class="mod-head"><h4>BetterESC</h4><button class="switch" id="mod-better-esc" role="switch" aria-label="Enable BetterESC" aria-checked="false"></button></div><p>Lets ESC release the cursor, but only when CursorCapture is enabled.<br><span id="better-esc-dependency" class="mod-dependency">Requires CursorCapture.</span></p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/unquieted.png" alt="Unquieted icon"><div class="mod-content"><div class="mod-head"><h4>Unquieted</h4><button class="switch" id="mod-unquieted" role="switch" aria-label="Enable Unquieted" aria-checked="false"></button></div><p>Original ambient background music with your own volume and toggle key.</p><div class="mod-options" id="unquieted-options"><label for="unquieted-volume">Volume <strong id="unquieted-volume-label">25%</strong></label><div class="volume-controls"><input id="unquieted-volume" type="range" autocomplete="off" min="0" max="100" step="1" value="25"><input id="unquieted-volume-number" type="number" autocomplete="off" min="0" max="100" step="1" value="25" aria-label="Music volume percentage"></div><span>Music key</span><button id="unquieted-keybind" type="button">M</button></div></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-graphics.png" alt="BetterGraphics icon"><div class="mod-content"><div class="mod-head"><h4>BetterGraphics</h4><button class="switch" id="mod-better-graphics" role="switch" aria-label="Enable BetterGraphics" aria-checked="false"></button></div><p>Adds a unified character model pass, architectural detailing, improved shadows, tone mapping and texture filtering. No separate character-detail addon is needed.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/character-mod.svg" alt="CharacterMod icon"><div class="mod-content"><div class="mod-head"><h4>CharacterMod</h4><button class="switch" id="mod-character-mod" role="switch" aria-label="Enable CharacterMod" aria-checked="false"></button></div><p>Customize your own character per instance. Requires BetterGraphics.</p><span id="character-mod-dependency" class="mod-dependency">Requires BetterGraphics.</span></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-animations.png" alt="BetterAnimations icon"><div class="mod-content"><div class="mod-head"><h4>BetterAnimations</h4><button class="switch" id="mod-better-animations" role="switch" aria-label="Enable BetterAnimations" aria-checked="false"></button></div><p>Improves player movement, idle breathing, jumps, pedestrians and interaction motion.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-hud.png" alt="BetterHUD icon"><div class="mod-content"><div class="mod-head"><h4>BetterHUD</h4><button class="switch" id="mod-better-hud" role="switch" aria-label="Enable BetterHUD" aria-checked="false"></button></div><p>Rebuilds the in-game HUD with glass panels, clearer status hierarchy and stronger contrast.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/more-cut-scenes.png" alt="MoreCutScenes icon"><div class="mod-content"><div class="mod-head"><h4>MoreCutScenes</h4><button class="switch" id="mod-more-cut-scenes" role="switch" aria-label="Enable MoreCutScenes" aria-checked="false"></button></div><p>Plays an unskippable door-opening and walk-through cinematic when entering each building.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/more-sfx.png" alt="MoreSFX icon"><div class="mod-content"><div class="mod-head"><h4>MoreSFX</h4><button class="switch" id="mod-more-sfx" role="switch" aria-label="Enable MoreSFX" aria-checked="false"></button></div><p>Adds layered sound effects for footsteps, jumps, pickups, interactions, collisions, missions and building entries.</p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/world-slicer.png" alt="WorldSlicer icon"><div class="mod-content"><div class="mod-head"><h4>WorldSlicer</h4><button class="switch" id="mod-world-slicer" role="switch" aria-label="Enable WorldSlicer" aria-checked="false"></button></div><p>Controls how many procedural world cells are kept around your player.</p><div class="mod-options" id="world-slicer-options"><label for="world-slicer-radius">Loaded radius</label><select id="world-slicer-radius"><option value="1">1 cell · Fast</option><option value="2">2 cells · Balanced</option><option value="3">3 cells · Far</option></select></div></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-maps.svg" alt="BetterMaps icon"><div class="mod-content"><div class="mod-head"><h4>BetterMaps</h4><button class="switch" id="mod-better-maps" role="switch" aria-label="Enable BetterMaps" aria-checked="false"></button></div><p>Resize the minimap, open a larger map, and toggle a blue ground arrow towards your active quest. Requires WorldSlicer.</p><span id="better-maps-dependency" class="mod-dependency">Requires WorldSlicer.</span><div class="mod-options" id="better-maps-options"><div class="map-options"><label for="better-maps-scale">Minimap scale <strong id="better-maps-scale-label">100%</strong></label><input id="better-maps-scale" type="range" min="70" max="160" step="5" value="100"><span>Open map key</span><button id="better-maps-map-key" type="button">N</button><span>Quest arrow</span><label><input id="better-maps-arrow-enabled" type="checkbox" checked> Enabled</label><span>Arrow toggle key</span><button id="better-maps-arrow-key" type="button">G</button></div></div></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-slices.png" alt="BetterSlices icon"><div class="mod-content"><div class="mod-head"><h4>BetterSlices</h4><button class="switch" id="mod-better-slices" role="switch" aria-label="Enable BetterSlices" aria-checked="false"></button></div><p>Uses camera-frustum culling to skip drawing streamed cells outside your view.<br><span id="better-slices-dependency" class="mod-dependency">Requires WorldSlicer.</span></p></div></article>
+        <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/frames-unlocker.png" alt="FramesUnlocker icon"><div class="mod-content"><div class="mod-head"><h4>FramesUnlocker</h4><button class="switch" id="mod-frames-unlocker" role="switch" aria-label="Enable FramesUnlocker" aria-checked="false"></button></div><p>Choose a frame-update cap. Unlimited uses the browser's native display refresh rate.</p><div class="mod-options" id="frames-options"><label for="frames-cap">Frame cap</label><select id="frames-cap"><option value="30">30 FPS</option><option value="45">45 FPS</option><option value="60">60 FPS</option><option value="75">75 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="144">144 FPS</option><option value="165">165 FPS</option><option value="240">240 FPS</option><option value="0">Unlimited</option></select></div></div></article>
       </div>
     </section>
     <div id="vanilla-note" class="disabled-note hidden">This is a Vanilla instance. MangoMod mods and mod settings are not loaded in it.</div>
@@ -123,7 +130,7 @@
         <p class="muted" style="font-size:13px;margin:0">Choose a name, instance type, and game version.</p>
         <div class="dialog-field"><label for="new-instance-name">Instance name</label><input id="new-instance-name" name="name" maxlength="32" placeholder="My CityRush Instance" autocomplete="off" spellcheck="false" required></div>
         <div class="dialog-field"><label for="new-instance-type">Instance type</label><select id="new-instance-type" name="type"><option value="vanilla">Vanilla</option><option value="mangomod">MangoMod</option></select></div>
-        <div class="dialog-field"><label for="new-instance-version">Game version</label><select id="new-instance-version" name="version"><option value="0.1">CityRush v0.1</option></select></div>
+        <div class="dialog-field"><label for="new-instance-version">Game version</label><select id="new-instance-version" name="version"><option value="0.1">CityRush v0.1</option><option value="0.2" selected>CityRush v0.2 (latest)</option></select></div>
         <div class="dialog-actions"><button type="button" id="cancel-create-instance" class="ghost">Cancel</button><button type="submit" id="confirm-create-instance" class="primary">Create instance</button></div>
       </form>
     </dialog>
@@ -148,37 +155,70 @@
     const appView = $("app");
     const gameShell = $("game-shell");
     const MAX_INSTANCES = 3;
-    const GAME_VERSION = "0.1";
+    const GAME_VERSION = "0.2";
+    const GAME_VERSIONS = ["0.1", "0.2"];
     const MOD_DEFAULTS = {
-      betterTranslations: true,
-      betterView: true,
+      betterTranslations: false,
+      betterView: false,
       betterViewZoomInKey: "KeyI",
       betterViewZoomOutKey: "KeyO",
-      ctrlShiftLock: true,
-      betterCursorCapture: true,
-      cursorCapture: true,
-      betterESC: true,
-      unquieted: true,
+      ctrlShiftLock: false,
+      betterCursorCapture: false,
+      cursorCapture: false,
+      betterESC: false,
+      unquieted: false,
       unquietedVolume: 25,
       unquietedKeybind: "KeyM",
-      betterGraphics: true,
-      characterMod: true,
-      betterMaps: true,
+      betterGraphics: false,
+      characterMod: false,
+      betterMaps: false,
       betterMapsScale: 100,
       betterMapsKeybind: "KeyN",
       betterMapsQuestArrow: true,
       betterMapsArrowKeybind: "KeyG",
-      betterAnimations: true,
-      betterHUD: true,
-      moreCutScenes: true,
-      moreSFX: true,
-      worldSlicer: true,
+      betterAnimations: false,
+      betterHUD: false,
+      moreCutScenes: false,
+      moreSFX: false,
+      worldSlicer: false,
       worldSlicerRadius: 2,
-      betterSlices: true,
-      framesUnlocker: true,
-      frameCap: 0
+      betterSlices: false,
+      framesUnlocker: false,
+      frameCap: 0,
+      noCamStretch: false,
+      modDefaultsVersion: 1
     };
-    const MOD_TOGGLE_KEYS = ["betterTranslations", "betterView", "ctrlShiftLock", "betterCursorCapture", "cursorCapture", "betterESC", "unquieted", "betterGraphics", "characterMod", "betterMaps", "betterAnimations", "betterHUD", "moreCutScenes", "moreSFX", "worldSlicer", "betterSlices", "framesUnlocker"];
+    const MOD_TOGGLE_KEYS = ["betterTranslations", "betterView", "ctrlShiftLock", "betterCursorCapture", "cursorCapture", "betterESC", "unquieted", "betterGraphics", "characterMod", "betterMaps", "betterAnimations", "betterHUD", "moreCutScenes", "moreSFX", "worldSlicer", "betterSlices", "framesUnlocker", "noCamStretch"];
+    const MOD_CATALOG = [
+      {id:"better-translations",setting:"betterTranslations",name:"BetterTranslations",file:"mods/better-translations.js",deps:[],versions:["0.1"]},
+      {id:"better-view",setting:"betterView",name:"BetterView",file:"mods/better-view.js",deps:[],versions:["0.1"]},
+      {id:"ctrl-shift-lock",setting:"ctrlShiftLock",name:"CtrlShiftLock",file:"mods/ctrl-shift-lock.js",deps:[],versions:["0.1"]},
+      {id:"better-cursor-capture",setting:"betterCursorCapture",name:"BetterCursorCapture",file:"mods/better-cursor-capture.js",deps:[],versions:["0.1"]},
+      {id:"cursor-capture",setting:"cursorCapture",name:"CursorCapture",file:"mods/cursor-capture.js",deps:[],versions:["0.1"]},
+      {id:"better-esc",setting:"betterESC",name:"BetterESC",file:"mods/better-esc.js",deps:["cursor-capture"],versions:["0.1"]},
+      {id:"unquieted",setting:"unquieted",name:"Unquieted",file:"mods/unquieted.js",deps:[],versions:["0.1"]},
+      {id:"better-graphics",setting:"betterGraphics",name:"BetterGraphics",file:"mods/better-graphics.js",deps:[],versions:["0.1"]},
+      {id:"character-mod",setting:"characterMod",name:"CharacterMod",file:"mods/character-mod.js",deps:["better-graphics"],versions:["0.1"]},
+      {id:"better-maps",setting:"betterMaps",name:"BetterMaps",file:"mods/better-maps.js",deps:["world-slicer"],versions:["0.1"]},
+      {id:"better-animations",setting:"betterAnimations",name:"BetterAnimations",file:"mods/better-animations.js",deps:[],versions:["0.1"]},
+      {id:"better-hud",setting:"betterHUD",name:"BetterHUD",file:"mods/better-hud.js",deps:[],versions:["0.1"]},
+      {id:"more-cut-scenes",setting:"moreCutScenes",name:"MoreCutScenes",file:"mods/more-cut-scenes.js",deps:[],versions:["0.1"]},
+      {id:"more-sfx",setting:"moreSFX",name:"MoreSFX",file:"mods/more-sfx.js",deps:[],versions:["0.1"]},
+      {id:"world-slicer",setting:"worldSlicer",name:"WorldSlicer",file:"mods/world-slicer.js",deps:[],versions:["0.1"]},
+      {id:"better-slices",setting:"betterSlices",name:"BetterSlices",file:"mods/better-slices.js",deps:["world-slicer"],versions:["0.1"]},
+      {id:"frames-unlocker",setting:"framesUnlocker",name:"FramesUnlocker",file:"mods/frames-unlocker.js",deps:[],versions:["0.1"]},
+      {id:"no-cam-stretch",setting:"noCamStretch",name:"NoCamStretch",file:"mods/no-cam-stretch.js",deps:[],versions:["0.2"]}
+    ];
+    const MOD_BY_SETTING = Object.fromEntries(MOD_CATALOG.map(mod => [mod.setting, mod]));
+    const MOD_CACHE_NAME = "cityrush-mod-library-v1";
+    const MOD_SWITCH_IDS = {
+      "better-translations":"mod-translations","better-view":"mod-better-view","ctrl-shift-lock":"mod-ctrl-lock",
+      "better-cursor-capture":"mod-better-cursor","cursor-capture":"mod-cursor-capture","better-esc":"mod-better-esc",
+      "unquieted":"mod-unquieted","better-graphics":"mod-better-graphics","character-mod":"mod-character-mod",
+      "better-maps":"mod-better-maps","better-animations":"mod-better-animations","better-hud":"mod-better-hud",
+      "more-cut-scenes":"mod-more-cut-scenes","more-sfx":"mod-more-sfx","world-slicer":"mod-world-slicer",
+      "better-slices":"mod-better-slices","frames-unlocker":"mod-frames-unlocker","no-cam-stretch":"mod-no-cam-stretch"
+    };
     const FRAME_CAPS = [0, 30, 45, 60, 75, 90, 120, 144, 165, 240];
     const RESERVED_GAME_KEYS = new Set([
       "Escape", "Tab", "Backspace", "F5", "F11", "F12", "ContextMenu",
@@ -287,7 +327,8 @@
         worldSlicerRadius: Number.isFinite(radius) ? Math.max(1, Math.min(3, Math.round(radius))) : MOD_DEFAULTS.worldSlicerRadius,
         betterSlices: (typeof source.betterSlices === "boolean" ? source.betterSlices : MOD_DEFAULTS.betterSlices) && worldSlicer,
         framesUnlocker: typeof source.framesUnlocker === "boolean" ? source.framesUnlocker : MOD_DEFAULTS.framesUnlocker,
-        frameCap: FRAME_CAPS.includes(cap) ? cap : MOD_DEFAULTS.frameCap
+        frameCap: FRAME_CAPS.includes(cap) ? cap : MOD_DEFAULTS.frameCap,
+        noCamStretch: typeof source.noCamStretch === "boolean" ? source.noCamStretch : MOD_DEFAULTS.noCamStretch
       };
     }
     let currentUser = null;
@@ -295,7 +336,92 @@
     let instances = [];
     let selectedInstanceId = null;
     let busy = false;
+    let installedMods = new Set();
+    let serviceWorkerReady = null;
     const instanceWriteQueues = new Map();
+
+    async function ensureMixinServiceWorker() {
+      if (!("serviceWorker" in navigator)) throw new Error("This browser does not support MangoMod runtime mixins. Use GitHub Pages over HTTPS.");
+      if (!serviceWorkerReady) serviceWorkerReady = (async () => {
+        await navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" });
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) await new Promise(resolve => {
+          const timer = setTimeout(resolve, 6000);
+          navigator.serviceWorker.addEventListener("controllerchange", () => { clearTimeout(timer); resolve(); }, { once: true });
+        });
+        if (!navigator.serviceWorker.controller) throw new Error("The mixin service worker is active but this page is not controlled yet. Refresh once and launch again.");
+      })();
+      return serviceWorkerReady;
+    }
+
+    function updateModLibraryButtons() {
+      document.querySelectorAll("[data-mod-download]").forEach(button => {
+        const mod = MOD_CATALOG.find(item => item.id === button.dataset.modDownload);
+        if (!mod) return;
+        const installed = installedMods.has(mod.id);
+        button.textContent = installed ? "Uninstall" : "↓ Download";
+        button.classList.toggle("installed", installed);
+        const status = button.closest(".mod-card")?.querySelector(".mod-library-status");
+        if (status) { status.textContent = installed ? "Downloaded to your account" : "Not downloaded"; status.classList.toggle("installed", installed); }
+      });
+    }
+
+    function setupModLibraryButtons() {
+      for (const mod of MOD_CATALOG) {
+        const toggle = $(MOD_SWITCH_IDS[mod.id]);
+        const card = toggle?.closest(".mod-card");
+        if (!card || card.querySelector(`[data-mod-download="${mod.id}"]`)) continue;
+        card.dataset.modId = mod.id; card.dataset.gameVersions = (mod.versions || ["0.1"]).join(",");
+        const button = document.createElement("button");
+        button.type = "button"; button.className = "mod-download"; button.dataset.modDownload = mod.id;
+        button.addEventListener("click", () => installedMods.has(mod.id) ? uninstallMod(mod.id) : downloadMod(mod.id));
+        const status = document.createElement("span"); status.className = "mod-library-status";
+        card.querySelector(".mod-content").append(button, status);
+      }
+      updateModLibraryButtons();
+    }
+
+    async function downloadMod(id, visiting = new Set()) {
+      const mod = MOD_CATALOG.find(item => item.id === id);
+      if (!mod) throw new Error("Unknown mod package.");
+      if (installedMods.has(id)) return;
+      if (visiting.has(id)) throw new Error("Circular mod dependency detected.");
+      visiting.add(id);
+      try {
+        for (const dependencyId of mod.deps) await downloadMod(dependencyId, visiting);
+        const url = new URL(`./game-versions/CityRush-v${mod.versions?.[0] || "0.1"}/${mod.file}`, location.href);
+        const response = await fetch(url.href, { cache: "reload" });
+        if (!response.ok) throw new Error(`Could not download ${mod.name} (${response.status}).`);
+        const code = await response.text();
+        if (!code.includes("export default") || code.length < 40) throw new Error(`${mod.name} is not a valid CityRush mod package.`);
+        const cache = await caches.open(MOD_CACHE_NAME);
+        await cache.put(url.href, new Response(code, { headers: { "Content-Type": "text/javascript; charset=utf-8", "X-CityRush-Mod": id } }));
+        installedMods.add(id);
+        await setDoc(profileRef, { installedMods: [...installedMods], updatedAt: serverTimestamp() }, { merge: true });
+        setupModLibraryButtons(); render();
+        setStatus("app-status", `${mod.name} downloaded. Enable it for this instance when you're ready.`);
+      } catch (error) {
+        setStatus("app-status", `Could not download ${mod.name}: ${error.message}`, true);
+        throw error;
+      } finally { visiting.delete(id); }
+    }
+
+    async function uninstallMod(id) {
+      const mod = MOD_CATALOG.find(item => item.id === id);
+      if (!mod || !installedMods.has(id)) return;
+      const enabledIn = instances.filter(instance => instance.type === "mangomod" && normalizeMods(instance.mods)[mod.setting]);
+      if (enabledIn.length) { setStatus("app-status", `Disable ${mod.name} in every MangoMod instance before uninstalling it.`, true); return; }
+      const children = MOD_CATALOG.filter(item => item.deps.includes(id) && installedMods.has(item.id));
+      if (children.length) { setStatus("app-status", `Uninstall dependent mods first: ${children.map(item => item.name).join(", ")}.`, true); return; }
+      try {
+        const url = new URL(`./game-versions/CityRush-v${mod.versions?.[0] || "0.1"}/${mod.file}`, location.href);
+        const cache = await caches.open(MOD_CACHE_NAME); await cache.delete(url.href);
+        installedMods.delete(id);
+        await setDoc(profileRef, { installedMods: [...installedMods], updatedAt: serverTimestamp() }, { merge: true });
+        updateModLibraryButtons(); render();
+        setStatus("app-status", `${mod.name} removed from your downloaded mod library.`);
+      } catch (error) { setStatus("app-status", `Could not uninstall ${mod.name}: ${error.message}`, true); }
+    }
 
     function setStatus(id, message, isError = false) {
       const node = $(id);
@@ -378,6 +504,12 @@
       const isMango = active?.type === "mangomod";
       $("mods-panel").classList.toggle("hidden", !isMango);
       $("vanilla-note").classList.toggle("hidden", !active || isMango);
+      setupModLibraryButtons();
+      const activeVersion = active?.version || GAME_VERSION;
+      document.querySelectorAll(".mod-card[data-game-versions]").forEach(card => {
+        const allowed = card.dataset.gameVersions.split(",");
+        card.classList.toggle("hidden", !allowed.includes(activeVersion));
+      });
       const mods = normalizeMods(active?.mods);
       if (active) active.mods = mods;
       const switches = {
@@ -386,19 +518,24 @@
         "mod-better-esc": "betterESC", "mod-unquieted": "unquieted",
         "mod-better-graphics": "betterGraphics", "mod-character-mod": "characterMod", "mod-better-maps": "betterMaps",
         "mod-better-animations": "betterAnimations", "mod-better-hud": "betterHUD", "mod-more-cut-scenes": "moreCutScenes", "mod-more-sfx": "moreSFX",
-        "mod-world-slicer": "worldSlicer", "mod-better-slices": "betterSlices", "mod-frames-unlocker": "framesUnlocker"
+        "mod-world-slicer": "worldSlicer", "mod-better-slices": "betterSlices", "mod-frames-unlocker": "framesUnlocker", "mod-no-cam-stretch": "noCamStretch"
       };
       for (const [elementId, key] of Object.entries(switches)) {
         const control = $(elementId);
         control.setAttribute("aria-checked", String(Boolean(mods[key])));
+        const item = MOD_BY_SETTING[key];
+        const compatible = !item || (item.versions || ["0.1"]).includes(activeVersion);
+        control.closest(".mod-card")?.classList.toggle("hidden", !compatible);
+        control.disabled = !compatible || Boolean(item && !installedMods.has(item.id));
+        if (item && !installedMods.has(item.id)) control.title = "Download this mod before enabling it.";
       }
-      $("mod-better-esc").disabled = !mods.cursorCapture;
+      $("mod-better-esc").disabled = !mods.cursorCapture || !installedMods.has("better-esc");
       $("better-esc-dependency").textContent = mods.cursorCapture ? "Requires CursorCapture." : "Enable CursorCapture first.";
-      $("mod-better-slices").disabled = !mods.worldSlicer;
+      $("mod-better-slices").disabled = !mods.worldSlicer || !installedMods.has("better-slices");
       $("better-slices-dependency").textContent = mods.worldSlicer ? "Requires WorldSlicer." : "Enable WorldSlicer first.";
-      $("mod-character-mod").disabled = !mods.betterGraphics;
+      $("mod-character-mod").disabled = !mods.betterGraphics || !installedMods.has("character-mod");
       $("character-mod-dependency").textContent = mods.betterGraphics ? "Requires BetterGraphics." : "Enable BetterGraphics first.";
-      $("mod-better-maps").disabled = !mods.worldSlicer;
+      $("mod-better-maps").disabled = !mods.worldSlicer || !installedMods.has("better-maps");
       $("better-maps-dependency").textContent = mods.worldSlicer ? "Requires WorldSlicer." : "Enable WorldSlicer first.";
       $("better-maps-options").hidden = !mods.betterMaps;
       $("better-maps-scale").value = String(mods.betterMapsScale);
@@ -439,7 +576,7 @@
       if (!currentUser || !profileRef) throw new Error("You must be signed in to create an instance.");
       if (instances.length >= MAX_INSTANCES) throw new Error("You can have a maximum of 3 instances. Delete one first.");
       if (!["vanilla", "mangomod"].includes(type)) throw new Error("Unknown instance type.");
-      if (version !== GAME_VERSION) throw new Error("That game version is not available yet.");
+      if (!GAME_VERSIONS.includes(String(version))) throw new Error("That game version is not available yet.");
 
       const ref = doc(instanceCollection());
       const cleanName = String(name || "").trim().slice(0, 32);
@@ -454,7 +591,7 @@
         transaction.set(ref, {
           name: cleanName,
           type,
-          version: GAME_VERSION,
+          version: String(version),
           mods: safeMods,
           character: { ...DEFAULT_CHARACTER },
           createdAt: serverTimestamp(),
@@ -467,7 +604,7 @@
         }, { merge: true });
       });
 
-      instances.push({ id: ref.id, name: cleanName, type, version: GAME_VERSION, mods: safeMods, character: { ...DEFAULT_CHARACTER }, createdAt: Date.now() });
+      instances.push({ id: ref.id, name: cleanName, type, version: String(version), mods: safeMods, character: { ...DEFAULT_CHARACTER }, createdAt: Date.now() });
       selectedInstanceId = ref.id;
       render();
       setStatus("app-status", `Created ${cleanName} and saved it to Firestore.`);
@@ -525,6 +662,8 @@
       const active = selectedInstance();
       if (!active || active.type !== "mangomod") return;
       const current = normalizeMods(active.mods);
+      const item = MOD_BY_SETTING[key];
+      if (item && !installedMods.has(item.id)) { setStatus("app-status", `Download ${item.name} from the Mod Library before enabling it.`, true); return; }
       const dependency = {
         betterESC: ["cursorCapture", "BetterESC requires CursorCapture."],
         betterSlices: ["worldSlicer", "BetterSlices requires WorldSlicer."],
@@ -577,6 +716,7 @@
       $("launch").disabled = true;
       setStatus("app-status", "Preparing your saved instance…");
       try {
+        if (active.type === "mangomod") await ensureMixinServiceWorker();
         await setDoc(profileRef, { selectedInstanceId: active.id, updatedAt: serverTimestamp() }, { merge: true });
         const enabledMods = [];
         const modSettings = normalizeMods(active.mods);
@@ -585,10 +725,12 @@
             ["betterTranslations", "better-translations"], ["betterView", "better-view"], ["ctrlShiftLock", "ctrl-shift-lock"],
             ["betterCursorCapture", "better-cursor-capture"], ["cursorCapture", "cursor-capture"],
             ["betterESC", "better-esc"], ["unquieted", "unquieted"],
-            ["betterGraphics", "better-graphics"],
+            ["betterGraphics", "better-graphics"], ["characterMod", "character-mod"], ["betterMaps", "better-maps"],
             ["betterAnimations", "better-animations"], ["betterHUD", "better-hud"], ["moreCutScenes", "more-cut-scenes"], ["moreSFX", "more-sfx"],
-            ["worldSlicer", "world-slicer"], ["betterSlices", "better-slices"], ["framesUnlocker", "frames-unlocker"]
+            ["worldSlicer", "world-slicer"], ["betterSlices", "better-slices"], ["framesUnlocker", "frames-unlocker"], ["noCamStretch", "no-cam-stretch"]
           ];
+          const missing = mapping.filter(([setting, id]) => modSettings[setting] && !installedMods.has(id));
+          if (missing.length) throw new Error(`Download these enabled mods first: ${missing.map(([,id])=>id).join(", ")}.`);
           for (const [setting, modId] of mapping) if (modSettings[setting]) enabledMods.push(modId);
         }
         const params = new URLSearchParams({
@@ -598,6 +740,7 @@
         });
         if (enabledMods.length) params.set("mods", enabledMods.join(","));
         if (active.type === "mangomod") {
+          params.set("installed", [...installedMods].join(","));
           params.set("modConfig", JSON.stringify({
             unquietedVolume: modSettings.unquietedVolume,
             unquietedKeybind: modSettings.unquietedKeybind,
@@ -614,7 +757,8 @@
             frameCap: modSettings.frameCap
           }));
         }
-        const gamePath = `game-versions/CityRush-v0.1/CityRush-v0.01.html?${params.toString()}`;
+        const gameFolder = active.version === "0.2" ? "CityRush-v0.2/CityRush-v0.02.html" : "CityRush-v0.1/CityRush-v0.01.html";
+        const gamePath = `game-versions/${gameFolder}?${params.toString()}`;
         $("game-instance-label").textContent = `${active.name} · ${active.type === "mangomod" ? "MANGOMOD" : "VANILLA"} · v${active.version || GAME_VERSION}`;
         $("gamebar").classList.remove("hidden");
         gameShell.classList.remove("bar-hidden");
@@ -641,6 +785,7 @@
             email: user.email || "",
             photoURL: user.photoURL || "",
             instanceIds: [],
+            installedMods: [],
             selectedInstanceId: null,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
@@ -665,9 +810,23 @@
           const data = item.data();
           return { id: item.id, ...data, mods: normalizeMods(data.mods), character: normalizeCharacter(data.character) };
         });
+        const resetLegacyMods = !Array.isArray(profileData.installedMods);
+        if (Array.isArray(profileData.installedMods)) {
+          installedMods = new Set(profileData.installedMods.filter(id => MOD_CATALOG.some(mod => mod.id === id)));
+        } else {
+          // Downloads are explicit: do not infer/install every historically enabled mod.
+          // Old instances are safely reset to the new opt-in defaults because those
+          // old enabled flags did not prove that the user had downloaded a mod package.
+          installedMods = new Set();
+          for (const instance of instances.filter(item => item.type === "mangomod")) {
+            instance.mods = normalizeMods({});
+            await setDoc(instanceRef(instance.id), { mods: instance.mods, updatedAt: serverTimestamp() }, { merge: true });
+          }
+          await setDoc(profileRef, { installedMods: [], updatedAt: serverTimestamp() }, { merge: true });
+        }
         // Persist new defaults and migrate the old ctrlShitLock typo without recreating instances.
         for (const item of instanceSnap.docs) {
-          const normalized = normalizeMods(item.data().mods);
+          const normalized = resetLegacyMods ? normalizeMods({}) : normalizeMods(item.data().mods);
           const character = normalizeCharacter(item.data().character);
           if (JSON.stringify(item.data().mods || {}) !== JSON.stringify(normalized) || JSON.stringify(item.data().character || {}) !== JSON.stringify(character)) {
             await setDoc(instanceRef(item.id), { mods: normalized, character, updatedAt: serverTimestamp() }, { merge: true });
@@ -686,7 +845,7 @@
             selectedInstanceId: null,
             updatedAt: serverTimestamp()
           }, { merge: true });
-          await addInstanceRecord(legacyType === "mangomod" ? "My MangoMod" : "My Vanilla", legacyType, GAME_VERSION, legacyMods);
+          await addInstanceRecord(legacyType === "mangomod" ? "My MangoMod" : "My Vanilla", legacyType, "0.1", legacyMods);
         } else {
           const actualIds = instances.map((instance) => instance.id);
           selectedInstanceId = actualIds.includes(profileData.selectedInstanceId) ? profileData.selectedInstanceId : actualIds[0];
@@ -761,7 +920,7 @@
       "mod-better-esc": "betterESC", "mod-unquieted": "unquieted",
       "mod-better-graphics": "betterGraphics", "mod-character-mod": "characterMod", "mod-better-maps": "betterMaps",
       "mod-better-animations": "betterAnimations", "mod-better-hud": "betterHUD", "mod-more-cut-scenes": "moreCutScenes", "mod-more-sfx": "moreSFX",
-      "mod-world-slicer": "worldSlicer", "mod-better-slices": "betterSlices", "mod-frames-unlocker": "framesUnlocker"
+      "mod-world-slicer": "worldSlicer", "mod-better-slices": "betterSlices", "mod-frames-unlocker": "framesUnlocker", "mod-no-cam-stretch": "noCamStretch"
     };
     for (const [elementId, key] of Object.entries(modSwitchEvents)) {
       $(elementId).addEventListener("click", () => toggleMod(key));
@@ -897,6 +1056,8 @@
       if (event.data?.type === "cityrush:escape-press") handleEscapePress();
     });
     $("hide-gamebar").addEventListener("click", hideGamebar);
+    setupModLibraryButtons();
+    ensureMixinServiceWorker().catch(error => console.warn("[CityRush] Mod runtime will initialize when needed:", error.message));
     $("launch").addEventListener("click", launchGame);
     $("signout").addEventListener("click", async () => {
       try { $("game-frame").src = "about:blank"; await signOut(auth); showAuth(); }
@@ -917,6 +1078,7 @@
         profileRef = null;
         instances = [];
         selectedInstanceId = null;
+        installedMods = new Set();
         showAuth("Sign in with Google to load your cloud instances.");
       }
     });
