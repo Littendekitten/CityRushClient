@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.2",
+  "mods": [
+    {
+      "id": "no-cam-stretch",
+      "name": "NoCamStretch",
+      "description": "Keeps the camera projection matched to the actual game canvas dimensions when resizing, changing orientation or entering/exiting fullscreen.",
+      "setting": "noCamStretch",
+      "file": "mods/no-cam-stretch.js",
+      "icon": "mod-assets/no-cam-stretch.svg",
+      "dependencies": [],
+      "version": "1.0.0"
+    }
+  ]
+}
