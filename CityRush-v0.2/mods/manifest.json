@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.2",
+  "mods": [
+    {
+      "id": "better-translations",
+      "name": "BetterTranslations",
+      "description": "Keeps the game labels and instructions in English.",
+      "setting": "betterTranslations",
+      "file": "mods/better-translations.js",
+      "icon": "mod-assets/better-translations.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-view",
+      "name": "BetterView",
+      "description": "First-person and third-person camera zoom controls.",
+      "setting": "betterView",
+      "file": "mods/better-view.js",
+      "icon": "mod-assets/better-view.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "ctrl-shift-lock",
+      "name": "CtrlShiftLock",
+      "description": "Shoulder camera lock.",
+      "setting": "ctrlShiftLock",
+      "file": "mods/ctrl-shift-lock.js",
+      "icon": "mod-assets/ctrl-shift-lock.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-cursor-capture",
+      "name": "BetterCursorCapture",
+      "description": "Hold right mouse button to look.",
+      "setting": "betterCursorCapture",
+      "file": "mods/better-cursor-capture.js",
+      "icon": "mod-assets/better-cursor-capture.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "cursor-capture",
+      "name": "CursorCapture",
+      "description": "Captures the cursor on a user click.",
+      "setting": "cursorCapture",
+      "file": "mods/cursor-capture.js",
+      "icon": "mod-assets/cursor-capture.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-esc",
+      "name": "BetterESC",
+      "description": "Releases the cursor using Escape.",
+      "setting": "betterESC",
+      "file": "mods/better-esc.js",
+      "icon": "mod-assets/better-esc.png",
+      "dependencies": [
+        "cursor-capture"
+      ],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "unquieted",
+      "name": "Unquieted",
+      "description": "Background music with volume and keybind settings.",
+      "setting": "unquieted",
+      "file": "mods/unquieted.js",
+      "icon": "mod-assets/unquieted.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-graphics",
+      "name": "BetterGraphics",
+      "description": "Renderer, lighting and building detail enhancements.",
+      "setting": "betterGraphics",
+      "file": "mods/better-graphics.js",
+      "icon": "mod-assets/better-graphics.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "character-mod",
+      "name": "CharacterMod",
+      "description": "Per-instance character customization.",
+      "setting": "characterMod",
+      "file": "mods/character-mod.js",
+      "icon": "mod-assets/character-mod.svg",
+      "dependencies": [
+        "better-graphics"
+      ],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-maps",
+      "name": "BetterMaps",
+      "description": "Resizable map and quest arrow.",
+      "setting": "betterMaps",
+      "file": "mods/better-maps.js",
+      "icon": "mod-assets/better-maps.svg",
+      "dependencies": [
+        "world-slicer"
+      ],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-animations",
+      "name": "BetterAnimations",
+      "description": "Improved avatar and NPC motion.",
+      "setting": "betterAnimations",
+      "file": "mods/better-animations.js",
+      "icon": "mod-assets/better-animations.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-hud",
+      "name": "BetterHUD",
+      "description": "Restyled in-game HUD.",
+      "setting": "betterHUD",
+      "file": "mods/better-hud.js",
+      "icon": "mod-assets/better-hud.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "more-cut-scenes",
+      "name": "MoreCutScenes",
+      "description": "Building entrance cinematics.",
+      "setting": "moreCutScenes",
+      "file": "mods/more-cut-scenes.js",
+      "icon": "mod-assets/more-cut-scenes.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "more-sfx",
+      "name": "MoreSFX",
+      "description": "Expanded sound effects.",
+      "setting": "moreSFX",
+      "file": "mods/more-sfx.js",
+      "icon": "mod-assets/more-sfx.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "world-slicer",
+      "name": "WorldSlicer",
+      "description": "Configurable world streaming radius.",
+      "setting": "worldSlicer",
+      "file": "mods/world-slicer.js",
+      "icon": "mod-assets/world-slicer.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "better-slices",
+      "name": "BetterSlices",
+      "description": "Frustum culling for streamed cells.",
+      "setting": "betterSlices",
+      "file": "mods/better-slices.js",
+      "icon": "mod-assets/better-slices.png",
+      "dependencies": [
+        "world-slicer"
+      ],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "frames-unlocker",
+      "name": "FramesUnlocker",
+      "description": "Selectable frame update cap.",
+      "setting": "framesUnlocker",
+      "file": "mods/frames-unlocker.js",
+      "icon": "mod-assets/frames-unlocker.png",
+      "dependencies": [],
+      "version": "1.0.0",
+      "gameVersions": [
+        "0.2",
+        "0.2-online"
+      ]
+    },
+    {
+      "id": "no-cam-stretch",
+      "name": "NoCamStretch",
+      "description": "Fixes canvas/camera scaling on v0.2.",
+      "setting": "noCamStretch",
+      "file": "mods/no-cam-stretch.js",
+      "icon": "mod-assets/no-cam-stretch.svg",
+      "dependencies": [],
+      "version": "1.0.0"
+    }
+  ]
+}

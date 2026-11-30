@@ -1,1 +1,102 @@
-{"format":"cityrush-runtime-mixin-patch-v1","gameVersion":"0.2","baseSha256":"dc4b13e82e10dc3b225f261a1a6ccae834d3b2c16d11f65d22c9649492bf7337","resultSha256":"504b937dfcda318356883716f10de350d6fc15e74bc9775e611a67f0319dbc87","operations":[{"start":211,"delete":3,"insert":["function updateCells(){const cx=Math.floor(px/C),cz=Math.floor(pz/C),radius=Math.max(1,Math.min(3,Math.round(window.CityRushAPI?.worldCellRadius||2)));"," for(let i=-radius;i<=radius;i++)for(let j=-radius;j<=radius;j++){const k=(cx+i)+','+(cz+j),det=Math.abs(i)<=1&&Math.abs(j)<=1;let c=cells.get(k);if(c&&det&&!c.det){dropCell(k,c);c=null}if(!c){c=buildCell(cx+i,cz+j,det);S.add(c.g);cells.set(k,c)}}"," for(const[k,c]of cells)if(Math.abs(c.cx-cx)>radius+1||Math.abs(c.cz-cz)>radius+1)dropCell(k,c);"," if(window.CityRushAPI?.setBetterSlices)updateCellVisibility();}"]},{"start":379,"delete":1,"insert":["function loop(t){requestAnimationFrame(loop);const cap=window.CityRushAPI?.frameCap||0;if(cap>0){const interval=1000/cap;if(t-lastCappedFrame<interval)return;lastCappedFrame=t-((t-lastCappedFrame)%interval)}const dt=Math.min((t-last)/1000,.05);last=t;now=t/1000;const play=st==='play';"]},{"start":401,"delete":2,"insert":["let dist=inside?4.2:(driving?11:(window.CityRushAPI?.betterViewEnabled?cameraDistance:7.5));const cp=Math.cos(pitch),dxn=Math.sin(yaw)*cp,dzn=Math.cos(yaw)*cp;"," for(let d=.5;d<dist;d+=.5){if(inBox(px+dxn*d,pz+dzn*d)&&Math.sin(pitch)*d<20){dist=Math.max(.35,d-.35);break}}"]},{"start":416,"delete":1,"insert":[" for(const callback of frameCallbacks){try{callback(t)}catch(error){console.warn('[MangoMod] frame callback failed',error)}}drawMap();R.render(S,cam)}"]},{"start":349,"delete":1,"insert":["function start(){window.dispatchEvent(new Event('cityrush:start'));wanted=0;wantedT=0;pol.forEach(p=>p.g.visible=false);$('wl').textContent='';qn.visible=false;driving=false;$('spd').textContent='';vcar=0;ca=0;myCar.g.position.set(6.6,0,24);myCar.g.rotation.y=0;inside=false;intG.visible=false;dm.visible=false;$('mm').style.display='block';px=11;pz=11;py=vy=0;lives=3;inv=0;sc=0;cn=0;money=0;mi=0;am=null;coins.forEach(c=>c.visible=false);tgt.visible=false;rk.g.visible=false;rk.t=0;rk.done=0;st='play';givers.forEach(placeGiver)}"]},{"start":350,"delete":1,"insert":["function jump(){if(st==='play'&&py<=.01){vy=8.5;tone(300,650,.2,'square',.07);window.dispatchEvent(new CustomEvent('cityrush:sfx',{detail:{type:'jump'}}))}}"]},{"start":417,"delete":0,"insert":["const GAME_PARAMS=new URLSearchParams(location.search);","let parsedModConfig={};try{parsedModConfig=JSON.parse(GAME_PARAMS.get('modConfig')||'{}')||{}}catch(error){console.warn('[MangoMod] Invalid mod config',error)}","let cameraDistance=7.5,lastCappedFrame=0;","const frameCallbacks=new Set();","const CITY_API=window.CityRushAPI={"," instance:'vanilla',version:GAME_PARAMS.get('version')||'0.2',loadedMods:[],modErrors:[],unloaders:[],frameCallbacks,"," THREE,scene:S,player:pl,camera:cam,renderer:R,canvas:$('c'),minimapCanvas:$('mm'),modConfig:parsedModConfig,"," shiftLockEnabled:false,ctrlShiftLockEnabled:false,rightMouseLookEnabled:false,rightMouseLookActive:false,"," cursorCaptureEnabled:false,cursorCaptureSuspended:false,betterEscEnabled:false,escapeUnlockPending:false,"," translationsEnabled:false,betterGraphicsEnabled:false,betterAnimationsEnabled:false,betterHUDEnabled:false,"," moreCutScenesEnabled:false,moreSFXEnabled:false,betterViewEnabled:false,betterSlicesEnabled:false,worldSlicerEnabled:false,"," worldCellRadius:2,frameCap:0,cameraDistance:7.5,characterRig:null,online:null,"," onModUnload(fn){if(typeof fn==='function')this.unloaders.push(fn)},"," onFrame(fn){if(typeof fn==='function')frameCallbacks.add(fn);return()=>frameCallbacks.delete(fn)},"," unloadMods(){for(const fn of this.unloaders.splice(0)){try{fn()}catch(e){console.warn('[MangoMod] unload failed',e)}}frameCallbacks.clear()},"," isPlaying(){return st==='play'},getPlayerPosition(){return{x:px,y:py,z:pz}},"," getQuestTarget(){return tgt.visible?{x:tgx,y:0,z:tgz}:null},getAudioContext(){au();return AC||null},"," showNotice(message){const n=document.createElement('div');n.textContent=String(message);n.style.cssText='position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:99999;background:#111c2c;color:#fff;padding:9px 14px;border:1px solid #526782;border-radius:10px;font:12px system-ui';document.body.appendChild(n);setTimeout(()=>n.remove(),4500)},"," requestCursorLock(){if(document.pointerLockElement===cv)return Promise.resolve();try{const r=cv.requestPointerLock?.();return r&&typeof r.then==='function'?r:Promise.resolve()}catch(e){return Promise.reject(e)}},"," releaseCursorLock(){if(document.pointerLockElement===cv){try{document.exitPointerLock?.()}catch(e){console.warn(e)}}},"," setFrameCap(value){const n=Number(value)||0;this.frameCap=[0,30,45,60,75,90,120,144,165,240].includes(n)?n:0},"," setViewDistance(value){const n=Number(value);cameraDistance=Number.isFinite(n)?Math.max(.1,Math.min(18,n)):7.5;this.cameraDistance=cameraDistance},"," setBetterView(enabled){this.betterViewEnabled=Boolean(enabled);this.setViewDistance(7.5)},"," setWorldCellRadius(value){this.worldCellRadius=Math.max(1,Math.min(3,Math.round(Number(value)||2)));this.worldSlicerEnabled=true;updateCells()},"," setBetterSlices(enabled){this.betterSlicesEnabled=Boolean(enabled)&&this.worldSlicerEnabled;updateCellVisibility()},"," setBetterAnimations(enabled){this.betterAnimationsEnabled=Boolean(enabled)},"," setBetterHUD(enabled){this.betterHUDEnabled=Boolean(enabled);document.body.classList.toggle('better-hud',this.betterHUDEnabled)},"," setBetterGraphics(enabled){const high=Boolean(enabled);R.shadowMap.enabled=true;R.shadowMap.type=high?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=high?1.32:1.15;sun.intensity=high?2.45:2;this.betterGraphicsEnabled=high},"," setShiftLock(enabled){this.shiftLockEnabled=Boolean(enabled);this.ctrlShiftLockEnabled=this.shiftLockEnabled;if(this.shiftLockEnabled)return this.requestCursorLock().catch(e=>{this.shiftLockEnabled=false;this.ctrlShiftLockEnabled=false;throw e});if(!this.rightMouseLookActive&&!(this.cursorCaptureEnabled&&!this.cursorCaptureSuspended))this.releaseCursorLock();return Promise.resolve()},"," setBetterTranslations(enabled){this.translationsEnabled=Boolean(enabled)},"," setNoCamStretch(enabled){this.noCamStretchEnabled=Boolean(enabled)}","};","window.CityRushAPI=CITY_API;","function updateCellVisibility(){const pcx=Math.floor(px/C),pcz=Math.floor(pz/C);for(const cell of cells.values()){const d=Math.max(Math.abs(cell.cx-pcx),Math.abs(cell.cz-pcz));cell.g.visible=!CITY_API.betterSlicesEnabled||d<=CITY_API.worldCellRadius;}}","window.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==cv){CITY_API.rightMouseLookActive=false;if(CITY_API.shiftLockEnabled){CITY_API.shiftLockEnabled=false;CITY_API.ctrlShiftLockEnabled=false;}}});","window.CityRushModsReady=Promise.resolve([]);","if(GAME_PARAMS.get('instance')==='mangomod'){"," const requested=(GAME_PARAMS.get('mods')||'').split(',').map(s=>s.trim()).filter(Boolean);"," const installed=(GAME_PARAMS.get('installed')||'').split(',').map(s=>s.trim()).filter(Boolean);"," if(requested.includes('better-translations'))document.documentElement.style.visibility='hidden';"," window.CityRushModsReady=import('./mango-mod-loader.js').then(({loadMangoMods})=>loadMangoMods(CITY_API,requested,installed)).catch(error=>{console.error('[MangoMod v0.2] Loader failed',error);CITY_API.modErrors.push({id:'loader',message:error.message});return[]}).finally(()=>{document.documentElement.style.visibility='visible'});","}"]}]}
+{
+  "format": "cityrush-runtime-mixin-patch-v1",
+  "gameVersion": "0.2",
+  "baseSha256": "163c8ed549875513d4d98d76a3b6390da592d5d266a4b89fa51b41d617e34ec3",
+  "resultSha256": "078abb76a67e4f019ce0383c6ed2adc477ec4ae0a158ce3dc904cbb8774542d9",
+  "operations": [
+    {
+      "start": 211,
+      "delete": 3,
+      "insert": [
+        "function updateCells(){const cx=Math.floor(px/C),cz=Math.floor(pz/C),radius=Math.max(1,Math.min(3,Math.round(window.CityRushAPI?.worldCellRadius||2)));",
+        " for(let i=-radius;i<=radius;i++)for(let j=-radius;j<=radius;j++){const k=(cx+i)+','+(cz+j),det=Math.abs(i)<=1&&Math.abs(j)<=1;let c=cells.get(k);if(c&&det&&!c.det){dropCell(k,c);c=null}if(!c){c=buildCell(cx+i,cz+j,det);S.add(c.g);cells.set(k,c)}}",
+        " for(const[k,c]of cells)if(Math.abs(c.cx-cx)>radius+1||Math.abs(c.cz-cz)>radius+1)dropCell(k,c);",
+        " if(window.CityRushAPI?.setBetterSlices)updateCellVisibility();}"
+      ]
+    },
+    {
+      "start": 379,
+      "delete": 1,
+      "insert": [
+        "function loop(t){requestAnimationFrame(loop);const cap=window.CityRushAPI?.frameCap||0;if(cap>0){const interval=1000/cap;if(t-lastCappedFrame<interval)return;lastCappedFrame=t-((t-lastCappedFrame)%interval)}const dt=Math.min((t-last)/1000,.05);last=t;now=t/1000;const play=st==='play';"
+      ]
+    },
+    {
+      "start": 401,
+      "delete": 2,
+      "insert": [
+        "let dist=inside?4.2:(driving?11:(window.CityRushAPI?.betterViewEnabled?cameraDistance:7.5));const cp=Math.cos(pitch),dxn=Math.sin(yaw)*cp,dzn=Math.cos(yaw)*cp;",
+        " for(let d=.5;d<dist;d+=.5){if(inBox(px+dxn*d,pz+dzn*d)&&Math.sin(pitch)*d<20){dist=Math.max(.35,d-.35);break}}"
+      ]
+    },
+    {
+      "start": 416,
+      "delete": 1,
+      "insert": [
+        " for(const callback of frameCallbacks){try{callback(t)}catch(error){console.warn('[MangoMod] frame callback failed',error)}}drawMap();R.render(S,cam)}"
+      ]
+    },
+    {
+      "start": 349,
+      "delete": 1,
+      "insert": [
+        "function start(){window.dispatchEvent(new Event('cityrush:start'));wanted=0;wantedT=0;pol.forEach(p=>p.g.visible=false);$('wl').textContent='';qn.visible=false;driving=false;$('spd').textContent='';vcar=0;ca=0;myCar.g.position.set(6.6,0,24);myCar.g.rotation.y=0;inside=false;intG.visible=false;dm.visible=false;$('mm').style.display='block';px=11;pz=11;py=vy=0;lives=3;inv=0;sc=0;cn=0;money=0;mi=0;am=null;coins.forEach(c=>c.visible=false);tgt.visible=false;rk.g.visible=false;rk.t=0;rk.done=0;st='play';givers.forEach(placeGiver)}"
+      ]
+    },
+    {
+      "start": 350,
+      "delete": 1,
+      "insert": [
+        "function jump(){if(st==='play'&&py<=.01){vy=8.5;tone(300,650,.2,'square',.07);window.dispatchEvent(new CustomEvent('cityrush:sfx',{detail:{type:'jump'}}))}}"
+      ]
+    },
+    {
+      "start": 417,
+      "delete": 0,
+      "insert": [
+        "const GAME_PARAMS=new URLSearchParams(location.search);",
+        "let parsedModConfig={};try{parsedModConfig=JSON.parse(GAME_PARAMS.get('modConfig')||'{}')||{}}catch(error){console.warn('[MangoMod] Invalid mod config',error)}",
+        "let cameraDistance=7.5,lastCappedFrame=0;",
+        "const frameCallbacks=new Set();",
+        "const CITY_API=window.CityRushAPI={",
+        " instance:'vanilla',version:GAME_PARAMS.get('version')||'0.2',loadedMods:[],modErrors:[],unloaders:[],frameCallbacks,",
+        " THREE,scene:S,player:pl,camera:cam,renderer:R,canvas:$('c'),minimapCanvas:$('mm'),modConfig:parsedModConfig,",
+        " shiftLockEnabled:false,ctrlShiftLockEnabled:false,rightMouseLookEnabled:false,rightMouseLookActive:false,",
+        " cursorCaptureEnabled:false,cursorCaptureSuspended:false,betterEscEnabled:false,escapeUnlockPending:false,",
+        " translationsEnabled:false,betterGraphicsEnabled:false,betterAnimationsEnabled:false,betterHUDEnabled:false,",
+        " moreCutScenesEnabled:false,moreSFXEnabled:false,betterViewEnabled:false,betterSlicesEnabled:false,worldSlicerEnabled:false,",
+        " worldCellRadius:2,frameCap:0,cameraDistance:7.5,characterRig:null,online:null,",
+        " onModUnload(fn){if(typeof fn==='function')this.unloaders.push(fn)},",
+        " onFrame(fn){if(typeof fn==='function')frameCallbacks.add(fn);return()=>frameCallbacks.delete(fn)},",
+        " unloadMods(){for(const fn of this.unloaders.splice(0)){try{fn()}catch(e){console.warn('[MangoMod] unload failed',e)}}frameCallbacks.clear()},",
+        " isPlaying(){return st==='play'},getPlayerPosition(){return{x:px,y:py,z:pz}},",
+        " getQuestTarget(){return tgt.visible?{x:tgx,y:0,z:tgz}:null},getAudioContext(){au();return AC||null},",
+        " showNotice(message){const n=document.createElement('div');n.textContent=String(message);n.style.cssText='position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:99999;background:#111c2c;color:#fff;padding:9px 14px;border:1px solid #526782;border-radius:10px;font:12px system-ui';document.body.appendChild(n);setTimeout(()=>n.remove(),4500)},",
+        " requestCursorLock(){if(document.pointerLockElement===cv)return Promise.resolve();try{const r=cv.requestPointerLock?.();return r&&typeof r.then==='function'?r:Promise.resolve()}catch(e){return Promise.reject(e)}},",
+        " releaseCursorLock(){if(document.pointerLockElement===cv){try{document.exitPointerLock?.()}catch(e){console.warn(e)}}},",
+        " setFrameCap(value){const n=Number(value)||0;this.frameCap=[0,30,45,60,75,90,120,144,165,240].includes(n)?n:0},",
+        " setViewDistance(value){const n=Number(value);cameraDistance=Number.isFinite(n)?Math.max(.1,Math.min(18,n)):7.5;this.cameraDistance=cameraDistance},",
+        " setBetterView(enabled){this.betterViewEnabled=Boolean(enabled);this.setViewDistance(7.5)},",
+        " setWorldCellRadius(value){this.worldCellRadius=Math.max(1,Math.min(3,Math.round(Number(value)||2)));this.worldSlicerEnabled=true;updateCells()},",
+        " setBetterSlices(enabled){this.betterSlicesEnabled=Boolean(enabled)&&this.worldSlicerEnabled;updateCellVisibility()},",
+        " setBetterAnimations(enabled){this.betterAnimationsEnabled=Boolean(enabled)},",
+        " setBetterHUD(enabled){this.betterHUDEnabled=Boolean(enabled);document.body.classList.toggle('better-hud',this.betterHUDEnabled)},",
+        " setBetterGraphics(enabled){const high=Boolean(enabled);R.shadowMap.enabled=true;R.shadowMap.type=high?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=high?1.32:1.15;sun.intensity=high?2.45:2;this.betterGraphicsEnabled=high},",
+        " setShiftLock(enabled){this.shiftLockEnabled=Boolean(enabled);this.ctrlShiftLockEnabled=this.shiftLockEnabled;if(this.shiftLockEnabled)return this.requestCursorLock().catch(e=>{this.shiftLockEnabled=false;this.ctrlShiftLockEnabled=false;throw e});if(!this.rightMouseLookActive&&!(this.cursorCaptureEnabled&&!this.cursorCaptureSuspended))this.releaseCursorLock();return Promise.resolve()},",
+        " setBetterTranslations(enabled){this.translationsEnabled=Boolean(enabled)},",
+        " setNoCamStretch(enabled){this.noCamStretchEnabled=Boolean(enabled)}",
+        "};",
+        "window.CityRushAPI=CITY_API;",
+        "function updateCellVisibility(){const pcx=Math.floor(px/C),pcz=Math.floor(pz/C);for(const cell of cells.values()){const d=Math.max(Math.abs(cell.cx-pcx),Math.abs(cell.cz-pcz));cell.g.visible=!CITY_API.betterSlicesEnabled||d<=CITY_API.worldCellRadius;}}",
+        "window.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==cv){CITY_API.rightMouseLookActive=false;if(CITY_API.shiftLockEnabled){CITY_API.shiftLockEnabled=false;CITY_API.ctrlShiftLockEnabled=false;}}});",
+        "window.CityRushModsReady=Promise.resolve([]);",
+        "if(GAME_PARAMS.get('instance')==='mangomod'){",
+        " const requested=(GAME_PARAMS.get('mods')||'').split(',').map(s=>s.trim()).filter(Boolean);",
+        " const installed=(GAME_PARAMS.get('installed')||'').split(',').map(s=>s.trim()).filter(Boolean);",
+        " if(requested.includes('better-translations'))document.documentElement.style.visibility='hidden';",
+        " window.CityRushModsReady=import('./mango-mod-loader.js').then(({loadMangoMods})=>loadMangoMods(CITY_API,requested,installed)).catch(error=>{console.error('[MangoMod v0.2] Loader failed',error);CITY_API.modErrors.push({id:'loader',message:error.message});return[]}).finally(()=>{document.documentElement.style.visibility='visible'});",
+        "}"
+      ]
+    }
+  ]
+}
