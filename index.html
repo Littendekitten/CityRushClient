@@ -34,6 +34,7 @@
     .mod-download{border:1px solid #4a5d7b;border-radius:8px;padding:5px 9px;background:#1a2a3f;color:#e8f2ff;font-size:10px;font-weight:800;white-space:nowrap}
     .mod-download.installed{border-color:#397e65;background:#123327;color:#9be2bf}.mod-download:disabled{opacity:.5;cursor:wait}
     .mod-library-status{display:block;font-size:10px;color:#9ba8bd;margin-top:5px}.mod-library-status.installed{color:#86dcb0}
+    .mod-search-row{display:flex;align-items:center;gap:12px;margin:0 0 14px}.mod-search-row input{width:min(520px,100%);background:#0d1420;border:1px solid #35445e;border-radius:11px;padding:11px 13px;color:var(--text);font:inherit}.mod-library-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}.mod-remove{width:32px;height:30px;display:inline-grid;place-items:center;border:1px solid #654047;border-radius:8px;background:#351c25;color:#ffb0b0;font-size:14px}.mod-remove[hidden],.mod-download[hidden]{display:none}.online-settings-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}.online-settings-grid label{display:grid;gap:5px;color:#cbd5e4;font-size:11px;font-weight:800}.online-settings-grid input{min-width:0;width:100%;padding:10px;border:1px solid #35445e;border-radius:9px;background:#0d1420;color:var(--text);font:inherit}.online-settings-grid button{white-space:nowrap}@media(max-width:760px){.online-settings-grid{grid-template-columns:1fr 1fr}.online-settings-grid label:first-child{grid-column:1/-1}.mod-search-row{align-items:stretch;flex-direction:column}}
     .character-panel{margin-top:16px;padding:18px;border:1px solid #29364d;border-radius:16px;background:linear-gradient(145deg,#172235,#101722)}
     .character-panel h3{margin:0 0 5px}.character-panel p{margin:0 0 14px;color:var(--muted);font-size:12px}.character-panel.character-disabled{opacity:.72}.character-panel select:disabled{opacity:.48;cursor:not-allowed}
     .character-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -86,6 +87,7 @@
     <section class="mods-panel hidden" id="mods-panel">
       <div class="mods-top"><div><h3>Mod manager</h3><div class="muted" style="font-size:12px">Download modules to your account, then toggle runtime mixins per instance. Original game HTML is never changed on disk.</div></div><span class="build-tag">MANGOMOD</span></div>
       <div class="mod-library-intro">Download a mod to your account, then enable or disable it for this instance. Enabled modules are applied as reversible runtime mixins when you launch MangoMod. The original game HTML is never edited on disk.</div>
+      <div class="mod-search-row"><input id="mod-search" type="search" autocomplete="off" placeholder="Search mods by name or feature…" aria-label="Search mod library"><span id="mod-search-count" class="muted"></span></div>
       <div class="mod-grid">
         <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.2/mod-assets/no-cam-stretch.svg" alt="NoCamStretch icon"><div class="mod-content"><div class="mod-head"><h4>NoCamStretch <span class="build-tag">v0.2 only</span></h4><button class="switch" id="mod-no-cam-stretch" role="switch" aria-label="Enable NoCamStretch" aria-checked="false"></button></div><p>Corrects the v0.2 camera projection and canvas sizing across iframe, resize and fullscreen changes. Only available for CityRush v0.2.</p></div></article>
 
@@ -107,6 +109,16 @@
         <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/better-slices.png" alt="BetterSlices icon"><div class="mod-content"><div class="mod-head"><h4>BetterSlices</h4><button class="switch" id="mod-better-slices" role="switch" aria-label="Enable BetterSlices" aria-checked="false"></button></div><p>Uses camera-frustum culling to skip drawing streamed cells outside your view.<br><span id="better-slices-dependency" class="mod-dependency">Requires WorldSlicer.</span></p></div></article>
         <article class="mod-card"><img class="mod-icon" src="./game-versions/CityRush-v0.1/mod-assets/frames-unlocker.png" alt="FramesUnlocker icon"><div class="mod-content"><div class="mod-head"><h4>FramesUnlocker</h4><button class="switch" id="mod-frames-unlocker" role="switch" aria-label="Enable FramesUnlocker" aria-checked="false"></button></div><p>Choose a frame-update cap. Unlimited uses the browser's native display refresh rate.</p><div class="mod-options" id="frames-options"><label for="frames-cap">Frame cap</label><select id="frames-cap"><option value="30">30 FPS</option><option value="45">45 FPS</option><option value="60">60 FPS</option><option value="75">75 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="144">144 FPS</option><option value="165">165 FPS</option><option value="240">240 FPS</option><option value="0">Unlimited</option></select></div></div></article>
       </div>
+    </section>
+    <section id="online-settings-panel" class="mods-panel hidden" aria-label="Online instance settings" style="margin-top:16px">
+      <div class="mods-top"><div><h3>CityRush Online</h3><div class="muted" style="font-size:12px">Connect this instance to your Render multiplayer server.</div></div><span class="build-tag">v0.2-ONLINE</span></div>
+      <div class="online-settings-grid">
+        <label>Render server URL<input id="online-server-url" type="url" autocomplete="url" placeholder="https://your-cityrush-server.onrender.com"></label>
+        <label>Room code<input id="online-room-code" type="text" autocomplete="off" maxlength="24" value="lobby" placeholder="lobby"></label>
+        <label>Player name<input id="online-player-name" type="text" autocomplete="nickname" maxlength="20" placeholder="Your player name"></label>
+        <button id="online-save" type="button" class="secondary">Save online settings</button>
+      </div>
+      <p class="muted" style="font-size:11px;margin:10px 0 0">Online player positions are temporary and are not saved as game progress.</p>
     </section>
     <div id="vanilla-note" class="disabled-note hidden">This is a Vanilla instance. MangoMod mods and mod settings are not loaded in it.</div>
     <section id="character-creator" class="character-panel hidden" aria-label="Character creator">
@@ -130,7 +142,7 @@
         <p class="muted" style="font-size:13px;margin:0">Choose a name, instance type, and game version.</p>
         <div class="dialog-field"><label for="new-instance-name">Instance name</label><input id="new-instance-name" name="name" maxlength="32" placeholder="My CityRush Instance" autocomplete="off" spellcheck="false" required></div>
         <div class="dialog-field"><label for="new-instance-type">Instance type</label><select id="new-instance-type" name="type"><option value="vanilla">Vanilla</option><option value="mangomod">MangoMod</option></select></div>
-        <div class="dialog-field"><label for="new-instance-version">Game version</label><select id="new-instance-version" name="version"><option value="0.1">CityRush v0.1</option><option value="0.2" selected>CityRush v0.2 (latest)</option></select></div>
+        <div class="dialog-field"><label for="new-instance-version">Game version</label><select id="new-instance-version" name="version"><option value="0.1">CityRush v0.1</option><option value="0.2" selected>CityRush v0.2</option><option value="0.2-online">CityRush v0.2-Online (multiplayer)</option></select></div>
         <div class="dialog-actions"><button type="button" id="cancel-create-instance" class="ghost">Cancel</button><button type="submit" id="confirm-create-instance" class="primary">Create instance</button></div>
       </form>
     </dialog>
@@ -156,7 +168,7 @@
     const gameShell = $("game-shell");
     const MAX_INSTANCES = 3;
     const GAME_VERSION = "0.2";
-    const GAME_VERSIONS = ["0.1", "0.2"];
+    const GAME_VERSIONS = ["0.1", "0.2", "0.2-online"];
     const MOD_DEFAULTS = {
       betterTranslations: false,
       betterView: false,
@@ -190,24 +202,24 @@
     };
     const MOD_TOGGLE_KEYS = ["betterTranslations", "betterView", "ctrlShiftLock", "betterCursorCapture", "cursorCapture", "betterESC", "unquieted", "betterGraphics", "characterMod", "betterMaps", "betterAnimations", "betterHUD", "moreCutScenes", "moreSFX", "worldSlicer", "betterSlices", "framesUnlocker", "noCamStretch"];
     const MOD_CATALOG = [
-      {id:"better-translations",setting:"betterTranslations",name:"BetterTranslations",file:"mods/better-translations.js",deps:[],versions:["0.1"]},
-      {id:"better-view",setting:"betterView",name:"BetterView",file:"mods/better-view.js",deps:[],versions:["0.1"]},
-      {id:"ctrl-shift-lock",setting:"ctrlShiftLock",name:"CtrlShiftLock",file:"mods/ctrl-shift-lock.js",deps:[],versions:["0.1"]},
-      {id:"better-cursor-capture",setting:"betterCursorCapture",name:"BetterCursorCapture",file:"mods/better-cursor-capture.js",deps:[],versions:["0.1"]},
-      {id:"cursor-capture",setting:"cursorCapture",name:"CursorCapture",file:"mods/cursor-capture.js",deps:[],versions:["0.1"]},
-      {id:"better-esc",setting:"betterESC",name:"BetterESC",file:"mods/better-esc.js",deps:["cursor-capture"],versions:["0.1"]},
-      {id:"unquieted",setting:"unquieted",name:"Unquieted",file:"mods/unquieted.js",deps:[],versions:["0.1"]},
-      {id:"better-graphics",setting:"betterGraphics",name:"BetterGraphics",file:"mods/better-graphics.js",deps:[],versions:["0.1"]},
-      {id:"character-mod",setting:"characterMod",name:"CharacterMod",file:"mods/character-mod.js",deps:["better-graphics"],versions:["0.1"]},
-      {id:"better-maps",setting:"betterMaps",name:"BetterMaps",file:"mods/better-maps.js",deps:["world-slicer"],versions:["0.1"]},
-      {id:"better-animations",setting:"betterAnimations",name:"BetterAnimations",file:"mods/better-animations.js",deps:[],versions:["0.1"]},
-      {id:"better-hud",setting:"betterHUD",name:"BetterHUD",file:"mods/better-hud.js",deps:[],versions:["0.1"]},
-      {id:"more-cut-scenes",setting:"moreCutScenes",name:"MoreCutScenes",file:"mods/more-cut-scenes.js",deps:[],versions:["0.1"]},
-      {id:"more-sfx",setting:"moreSFX",name:"MoreSFX",file:"mods/more-sfx.js",deps:[],versions:["0.1"]},
-      {id:"world-slicer",setting:"worldSlicer",name:"WorldSlicer",file:"mods/world-slicer.js",deps:[],versions:["0.1"]},
-      {id:"better-slices",setting:"betterSlices",name:"BetterSlices",file:"mods/better-slices.js",deps:["world-slicer"],versions:["0.1"]},
-      {id:"frames-unlocker",setting:"framesUnlocker",name:"FramesUnlocker",file:"mods/frames-unlocker.js",deps:[],versions:["0.1"]},
-      {id:"no-cam-stretch",setting:"noCamStretch",name:"NoCamStretch",file:"mods/no-cam-stretch.js",deps:[],versions:["0.2"]}
+      {id:"better-translations",setting:"betterTranslations",name:"BetterTranslations",file:"mods/better-translations.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-view",setting:"betterView",name:"BetterView",file:"mods/better-view.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"ctrl-shift-lock",setting:"ctrlShiftLock",name:"CtrlShiftLock",file:"mods/ctrl-shift-lock.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-cursor-capture",setting:"betterCursorCapture",name:"BetterCursorCapture",file:"mods/better-cursor-capture.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"cursor-capture",setting:"cursorCapture",name:"CursorCapture",file:"mods/cursor-capture.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-esc",setting:"betterESC",name:"BetterESC",file:"mods/better-esc.js",deps:["cursor-capture"],versions:["0.1","0.2","0.2-online"]},
+      {id:"unquieted",setting:"unquieted",name:"Unquieted",file:"mods/unquieted.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-graphics",setting:"betterGraphics",name:"BetterGraphics",file:"mods/better-graphics.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"character-mod",setting:"characterMod",name:"CharacterMod",file:"mods/character-mod.js",deps:["better-graphics"],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-maps",setting:"betterMaps",name:"BetterMaps",file:"mods/better-maps.js",deps:["world-slicer"],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-animations",setting:"betterAnimations",name:"BetterAnimations",file:"mods/better-animations.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-hud",setting:"betterHUD",name:"BetterHUD",file:"mods/better-hud.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"more-cut-scenes",setting:"moreCutScenes",name:"MoreCutScenes",file:"mods/more-cut-scenes.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"more-sfx",setting:"moreSFX",name:"MoreSFX",file:"mods/more-sfx.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"world-slicer",setting:"worldSlicer",name:"WorldSlicer",file:"mods/world-slicer.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"better-slices",setting:"betterSlices",name:"BetterSlices",file:"mods/better-slices.js",deps:["world-slicer"],versions:["0.1","0.2","0.2-online"]},
+      {id:"frames-unlocker",setting:"framesUnlocker",name:"FramesUnlocker",file:"mods/frames-unlocker.js",deps:[],versions:["0.1","0.2","0.2-online"]},
+      {id:"no-cam-stretch",setting:"noCamStretch",name:"NoCamStretch",file:"mods/no-cam-stretch.js",deps:[],versions:["0.2","0.2-online"]}
     ];
     const MOD_BY_SETTING = Object.fromEntries(MOD_CATALOG.map(mod => [mod.setting, mod]));
     const MOD_CACHE_NAME = "cityrush-mod-library-v1";
@@ -354,73 +366,107 @@
       return serviceWorkerReady;
     }
 
+    function getInstalledFor(instance = selectedInstance()) {
+      return new Set(Array.isArray(instance?.installedMods) ? instance.installedMods : []);
+    }
+
+    function versionFolder(version) {
+      if (version === "0.1") return "CityRush-v0.1";
+      if (version === "0.2-online") return "CityRush-v0.2-Online";
+      return "CityRush-v0.2";
+    }
+
+    function applyModSearch() {
+      const active = selectedInstance();
+      const version = active?.version || GAME_VERSION;
+      const query = ($("mod-search")?.value || "").trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll(".mod-card[data-mod-id]").forEach(card => {
+        const allowed = (card.dataset.gameVersions || "").split(",");
+        const show = Boolean(active?.type === "mangomod" && allowed.includes(version) && (!query || card.textContent.toLowerCase().includes(query)));
+        card.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+      const count = $("mod-search-count");
+      if (count) count.textContent = `${visible} mod${visible === 1 ? "" : "s"}`;
+    }
+
     function updateModLibraryButtons() {
+      installedMods = getInstalledFor();
       document.querySelectorAll("[data-mod-download]").forEach(button => {
         const mod = MOD_CATALOG.find(item => item.id === button.dataset.modDownload);
         if (!mod) return;
         const installed = installedMods.has(mod.id);
-        button.textContent = installed ? "Uninstall" : "↓ Download";
-        button.classList.toggle("installed", installed);
+        button.hidden = installed;
+        const remove = button.closest(".mod-library-actions")?.querySelector(`[data-mod-remove="${mod.id}"]`);
+        if (remove) remove.hidden = !installed;
         const status = button.closest(".mod-card")?.querySelector(".mod-library-status");
-        if (status) { status.textContent = installed ? "Downloaded to your account" : "Not downloaded"; status.classList.toggle("installed", installed); }
+        if (status) { status.textContent = installed ? "Downloaded to this instance" : "Not downloaded to this instance"; status.classList.toggle("installed", installed); }
       });
+      applyModSearch();
     }
 
     function setupModLibraryButtons() {
       for (const mod of MOD_CATALOG) {
         const toggle = $(MOD_SWITCH_IDS[mod.id]);
         const card = toggle?.closest(".mod-card");
-        if (!card || card.querySelector(`[data-mod-download="${mod.id}"]`)) continue;
-        card.dataset.modId = mod.id; card.dataset.gameVersions = (mod.versions || ["0.1"]).join(",");
-        const button = document.createElement("button");
-        button.type = "button"; button.className = "mod-download"; button.dataset.modDownload = mod.id;
-        button.addEventListener("click", () => installedMods.has(mod.id) ? uninstallMod(mod.id) : downloadMod(mod.id));
+        if (!card) continue;
+        card.dataset.modId = mod.id;
+        card.dataset.gameVersions = (mod.versions || ["0.1"]).join(",");
+        if (card.querySelector(`[data-mod-download="${mod.id}"]`)) continue;
+        const actions = document.createElement("div"); actions.className = "mod-library-actions";
+        const download = document.createElement("button"); download.type = "button"; download.className = "mod-download"; download.dataset.modDownload = mod.id; download.textContent = "↓ Download to instance";
+        download.addEventListener("click", () => downloadMod(mod.id).catch(() => {}));
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "mod-remove"; remove.dataset.modRemove = mod.id; remove.textContent = "🗑"; remove.hidden = true;
+        remove.title = `Remove ${mod.name} from this instance`; remove.setAttribute("aria-label", remove.title);
+        remove.addEventListener("click", () => uninstallMod(mod.id));
+        actions.append(download, remove);
         const status = document.createElement("span"); status.className = "mod-library-status";
-        card.querySelector(".mod-content").append(button, status);
+        card.querySelector(".mod-content").append(actions, status);
       }
       updateModLibraryButtons();
     }
 
     async function downloadMod(id, visiting = new Set()) {
+      const active = selectedInstance();
+      if (!active || active.type !== "mangomod") throw new Error("Select a MangoMod instance first.");
       const mod = MOD_CATALOG.find(item => item.id === id);
       if (!mod) throw new Error("Unknown mod package.");
-      if (installedMods.has(id)) return;
+      if (!(mod.versions || []).includes(active.version || GAME_VERSION)) throw new Error(`${mod.name} is not available for CityRush v${active.version}.`);
+      if (getInstalledFor(active).has(id)) return;
       if (visiting.has(id)) throw new Error("Circular mod dependency detected.");
       visiting.add(id);
       try {
         for (const dependencyId of mod.deps) await downloadMod(dependencyId, visiting);
-        const url = new URL(`./game-versions/CityRush-v${mod.versions?.[0] || "0.1"}/${mod.file}`, location.href);
+        const url = new URL(`./game-versions/${versionFolder(active.version)}/${mod.file}`, location.href);
         const response = await fetch(url.href, { cache: "reload" });
         if (!response.ok) throw new Error(`Could not download ${mod.name} (${response.status}).`);
         const code = await response.text();
         if (!code.includes("export default") || code.length < 40) throw new Error(`${mod.name} is not a valid CityRush mod package.`);
         const cache = await caches.open(MOD_CACHE_NAME);
         await cache.put(url.href, new Response(code, { headers: { "Content-Type": "text/javascript; charset=utf-8", "X-CityRush-Mod": id } }));
-        installedMods.add(id);
-        await setDoc(profileRef, { installedMods: [...installedMods], updatedAt: serverTimestamp() }, { merge: true });
-        setupModLibraryButtons(); render();
-        setStatus("app-status", `${mod.name} downloaded. Enable it for this instance when you're ready.`);
+        const installed = getInstalledFor(active); installed.add(id); active.installedMods = [...installed];
+        await setDoc(instanceRef(active.id), { installedMods: active.installedMods, updatedAt: serverTimestamp() }, { merge: true });
+        if (selectedInstanceId === active.id) { render(); setStatus("app-status", `${mod.name} downloaded to ${active.name}. Enable it when you're ready.`); }
       } catch (error) {
-        setStatus("app-status", `Could not download ${mod.name}: ${error.message}`, true);
-        throw error;
+        setStatus("app-status", `Could not download ${mod.name}: ${error.message}`, true); throw error;
       } finally { visiting.delete(id); }
     }
 
     async function uninstallMod(id) {
-      const mod = MOD_CATALOG.find(item => item.id === id);
-      if (!mod || !installedMods.has(id)) return;
-      const enabledIn = instances.filter(instance => instance.type === "mangomod" && normalizeMods(instance.mods)[mod.setting]);
-      if (enabledIn.length) { setStatus("app-status", `Disable ${mod.name} in every MangoMod instance before uninstalling it.`, true); return; }
-      const children = MOD_CATALOG.filter(item => item.deps.includes(id) && installedMods.has(item.id));
-      if (children.length) { setStatus("app-status", `Uninstall dependent mods first: ${children.map(item => item.name).join(", ")}.`, true); return; }
+      const active = selectedInstance(); const mod = MOD_CATALOG.find(item => item.id === id);
+      if (!active || active.type !== "mangomod" || !mod) return;
+      const installed = getInstalledFor(active); if (!installed.has(id)) return;
+      if (mod.setting && normalizeMods(active.mods)[mod.setting]) { setStatus("app-status", `Disable ${mod.name} before removing it from this instance.`, true); return; }
+      const children = MOD_CATALOG.filter(item => item.deps.includes(id) && installed.has(item.id));
+      if (children.length) { setStatus("app-status", `Remove dependent mods first: ${children.map(item => item.name).join(", ")}.`, true); return; }
+      installed.delete(id); active.installedMods = [...installed];
       try {
-        const url = new URL(`./game-versions/CityRush-v${mod.versions?.[0] || "0.1"}/${mod.file}`, location.href);
-        const cache = await caches.open(MOD_CACHE_NAME); await cache.delete(url.href);
-        installedMods.delete(id);
-        await setDoc(profileRef, { installedMods: [...installedMods], updatedAt: serverTimestamp() }, { merge: true });
-        updateModLibraryButtons(); render();
-        setStatus("app-status", `${mod.name} removed from your downloaded mod library.`);
-      } catch (error) { setStatus("app-status", `Could not uninstall ${mod.name}: ${error.message}`, true); }
+        const patch = mod.setting ? { [mod.setting]: false } : {};
+        active.mods = normalizeMods({ ...active.mods, ...patch });
+        await setDoc(instanceRef(active.id), { installedMods: active.installedMods, mods: active.mods, updatedAt: serverTimestamp() }, { merge: true });
+        render(); setStatus("app-status", `${mod.name} removed from ${active.name}.`);
+      } catch (error) { installed.add(id); active.installedMods = [...installed]; render(); setStatus("app-status", `Could not remove ${mod.name}: ${error.message}`, true); }
     }
 
     function setStatus(id, message, isError = false) {
@@ -477,7 +523,7 @@
           const isSelected = instance.id === activeId;
           const isMango = instance.type === "mangomod";
           return `<article class="instance-card${isSelected ? " selected" : ""}">
-            <div class="instance-card-top"><span class="instance-icon">${isMango ? "🥭" : "🏙️"}</span><span class="instance-kind">${isMango ? "MANGOMOD" : "VANILLA"}</span></div>
+            <div class="instance-card-top"><span class="instance-icon">${isMango ? "🥭" : "🏙️"}</span><span class="instance-kind">${isMango ? (instance.version === "0.2-online" ? "MANGOMOD ONLINE" : "MANGOMOD") : "VANILLA"}</span></div>
             <h4>${safeText(instance.name)}</h4>
             <p>CityRush v${safeText(instance.version || GAME_VERSION)} · ${isMango ? "Modded instance" : "Unmodified game"}</p>
             <div class="instance-actions">
@@ -502,13 +548,19 @@
       const active = selectedInstance();
       renderInstances();
       const isMango = active?.type === "mangomod";
+      installedMods = getInstalledFor(active);
       $("mods-panel").classList.toggle("hidden", !isMango);
       $("vanilla-note").classList.toggle("hidden", !active || isMango);
+      const isOnline = active?.version === "0.2-online";
+      $("online-settings-panel").classList.toggle("hidden", !isOnline || !isMango);
+      $("online-server-url").value = active?.onlineServerUrl || "";
+      $("online-room-code").value = active?.onlineRoomCode || "lobby";
+      $("online-player-name").value = active?.onlinePlayerName || currentUser?.displayName || "Player";
       setupModLibraryButtons();
       const activeVersion = active?.version || GAME_VERSION;
       document.querySelectorAll(".mod-card[data-game-versions]").forEach(card => {
         const allowed = card.dataset.gameVersions.split(",");
-        card.classList.toggle("hidden", !allowed.includes(activeVersion));
+        card.dataset.versionCompatible = String(allowed.includes(activeVersion));
       });
       const mods = normalizeMods(active?.mods);
       if (active) active.mods = mods;
@@ -569,7 +621,8 @@
       $("launch").disabled = !active || busy;
       $("launch-description").textContent = !active
         ? "Create an instance to start playing."
-        : `${active.name} · CityRush v${active.version || GAME_VERSION} · ${isMango ? `${count} MangoMod mod(s) enabled` : "Vanilla instance"}.`;
+        : `${active.name} · CityRush v${active.version || GAME_VERSION} · ${isOnline ? "Online MangoMod" : (isMango ? `${count} MangoMod mod(s) enabled` : "Vanilla instance")}.`;
+      updateModLibraryButtons();
     }
 
     async function addInstanceRecord(name, type, version = GAME_VERSION, mods = MOD_DEFAULTS) {
@@ -577,6 +630,7 @@
       if (instances.length >= MAX_INSTANCES) throw new Error("You can have a maximum of 3 instances. Delete one first.");
       if (!["vanilla", "mangomod"].includes(type)) throw new Error("Unknown instance type.");
       if (!GAME_VERSIONS.includes(String(version))) throw new Error("That game version is not available yet.");
+      if (String(version) === "0.2-online" && type !== "mangomod") throw new Error("CityRush v0.2-Online requires a MangoMod instance.");
 
       const ref = doc(instanceCollection());
       const cleanName = String(name || "").trim().slice(0, 32);
@@ -593,6 +647,10 @@
           type,
           version: String(version),
           mods: safeMods,
+          installedMods: [],
+          onlineServerUrl: "",
+          onlineRoomCode: "lobby",
+          onlinePlayerName: currentUser.displayName || "Player",
           character: { ...DEFAULT_CHARACTER },
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
@@ -604,7 +662,7 @@
         }, { merge: true });
       });
 
-      instances.push({ id: ref.id, name: cleanName, type, version: String(version), mods: safeMods, character: { ...DEFAULT_CHARACTER }, createdAt: Date.now() });
+      instances.push({ id: ref.id, name: cleanName, type, version: String(version), mods: safeMods, installedMods: [], onlineServerUrl: "", onlineRoomCode: "lobby", onlinePlayerName: currentUser.displayName || "Player", character: { ...DEFAULT_CHARACTER }, createdAt: Date.now() });
       selectedInstanceId = ref.id;
       render();
       setStatus("app-status", `Created ${cleanName} and saved it to Firestore.`);
@@ -663,6 +721,7 @@
       if (!active || active.type !== "mangomod") return;
       const current = normalizeMods(active.mods);
       const item = MOD_BY_SETTING[key];
+      installedMods = getInstalledFor(active);
       if (item && !installedMods.has(item.id)) { setStatus("app-status", `Download ${item.name} from the Mod Library before enabling it.`, true); return; }
       const dependency = {
         betterESC: ["cursorCapture", "BetterESC requires CursorCapture."],
@@ -712,66 +771,53 @@
     async function launchGame() {
       const active = selectedInstance();
       if (!currentUser || !active || busy) return;
-      busy = true;
-      $("launch").disabled = true;
-      setStatus("app-status", "Preparing your saved instance…");
+      busy = true; $("launch").disabled = true; setStatus("app-status", "Preparing your saved instance…");
       try {
         if (active.type === "mangomod") await ensureMixinServiceWorker();
+        if (active.version === "0.2-online" && active.type !== "mangomod") throw new Error("CityRush v0.2-Online requires MangoMod.");
         await setDoc(profileRef, { selectedInstanceId: active.id, updatedAt: serverTimestamp() }, { merge: true });
         const enabledMods = [];
         const modSettings = normalizeMods(active.mods);
+        const instanceInstalled = getInstalledFor(active);
         if (active.type === "mangomod") {
           const mapping = [
             ["betterTranslations", "better-translations"], ["betterView", "better-view"], ["ctrlShiftLock", "ctrl-shift-lock"],
-            ["betterCursorCapture", "better-cursor-capture"], ["cursorCapture", "cursor-capture"],
-            ["betterESC", "better-esc"], ["unquieted", "unquieted"],
+            ["betterCursorCapture", "better-cursor-capture"], ["cursorCapture", "cursor-capture"], ["betterESC", "better-esc"], ["unquieted", "unquieted"],
             ["betterGraphics", "better-graphics"], ["characterMod", "character-mod"], ["betterMaps", "better-maps"],
             ["betterAnimations", "better-animations"], ["betterHUD", "better-hud"], ["moreCutScenes", "more-cut-scenes"], ["moreSFX", "more-sfx"],
             ["worldSlicer", "world-slicer"], ["betterSlices", "better-slices"], ["framesUnlocker", "frames-unlocker"], ["noCamStretch", "no-cam-stretch"]
           ];
-          const missing = mapping.filter(([setting, id]) => modSettings[setting] && !installedMods.has(id));
-          if (missing.length) throw new Error(`Download these enabled mods first: ${missing.map(([,id])=>id).join(", ")}.`);
+          const missing = mapping.filter(([setting, id]) => modSettings[setting] && !instanceInstalled.has(id));
+          if (missing.length) throw new Error(`Download these enabled mods to this instance first: ${missing.map(([,id])=>id).join(", ")}.`);
           for (const [setting, modId] of mapping) if (modSettings[setting]) enabledMods.push(modId);
+          if (active.version === "0.2-online") { enabledMods.push("online-play"); instanceInstalled.add("online-play"); }
         }
-        const params = new URLSearchParams({
-          instance: active.type,
-          instanceId: active.id,
-          version: active.version || GAME_VERSION
-        });
+        const params = new URLSearchParams({ instance: active.type, instanceId: active.id, version: active.version || GAME_VERSION });
         if (enabledMods.length) params.set("mods", enabledMods.join(","));
         if (active.type === "mangomod") {
-          params.set("installed", [...installedMods].join(","));
+          params.set("installed", [...instanceInstalled].join(","));
           params.set("modConfig", JSON.stringify({
-            unquietedVolume: modSettings.unquietedVolume,
-            unquietedKeybind: modSettings.unquietedKeybind,
-            betterViewZoomInKey: modSettings.betterViewZoomInKey,
-            betterViewZoomOutKey: modSettings.betterViewZoomOutKey,
-            characterModEnabled: modSettings.characterMod,
-            character: normalizeCharacter(active.character),
-            betterMapsEnabled: modSettings.betterMaps,
-            betterMapsScale: modSettings.betterMapsScale,
-            betterMapsKeybind: modSettings.betterMapsKeybind,
-            betterMapsQuestArrow: modSettings.betterMapsQuestArrow,
-            betterMapsArrowKeybind: modSettings.betterMapsArrowKeybind,
-            worldSlicerRadius: modSettings.worldSlicerRadius,
-            frameCap: modSettings.frameCap
+            unquietedVolume: modSettings.unquietedVolume, unquietedKeybind: modSettings.unquietedKeybind,
+            betterViewZoomInKey: modSettings.betterViewZoomInKey, betterViewZoomOutKey: modSettings.betterViewZoomOutKey,
+            characterModEnabled: modSettings.characterMod, character: normalizeCharacter(active.character),
+            betterMapsEnabled: modSettings.betterMaps, betterMapsScale: modSettings.betterMapsScale,
+            betterMapsKeybind: modSettings.betterMapsKeybind, betterMapsQuestArrow: modSettings.betterMapsQuestArrow,
+            betterMapsArrowKeybind: modSettings.betterMapsArrowKeybind, worldSlicerRadius: modSettings.worldSlicerRadius,
+            frameCap: modSettings.frameCap, onlineServerUrl: active.onlineServerUrl || "",
+            onlineRoomCode: active.onlineRoomCode || "lobby", onlinePlayerName: active.onlinePlayerName || currentUser.displayName || "Player"
           }));
         }
-        const gameFolder = active.version === "0.2" ? "CityRush-v0.2/CityRush-v0.02.html" : "CityRush-v0.1/CityRush-v0.01.html";
-        const gamePath = `game-versions/${gameFolder}?${params.toString()}`;
+        const gameFiles = {
+          "0.1": "CityRush-v0.1/CityRush-v0.01.html",
+          "0.2": "CityRush-v0.2/CityRush-v0.02.html",
+          "0.2-online": "CityRush-v0.2-Online/CityRush-v0.02-Online.html"
+        };
+        const gamePath = `game-versions/${gameFiles[active.version || GAME_VERSION]}?${params.toString()}`;
         $("game-instance-label").textContent = `${active.name} · ${active.type === "mangomod" ? "MANGOMOD" : "VANILLA"} · v${active.version || GAME_VERSION}`;
-        $("gamebar").classList.remove("hidden");
-        gameShell.classList.remove("bar-hidden");
-        $("game-frame").src = gamePath;
-        appView.classList.add("hidden");
-        gameShell.classList.remove("hidden");
-      } catch (error) {
-        console.error(error);
-        setStatus("app-status", `Could not launch: ${error.message}`, true);
-      } finally {
-        busy = false;
-        $("launch").disabled = !selectedInstance();
-      }
+        $("gamebar").classList.remove("hidden"); gameShell.classList.remove("bar-hidden"); $("game-frame").src = gamePath;
+        appView.classList.add("hidden"); gameShell.classList.remove("hidden");
+      } catch (error) { console.error(error); setStatus("app-status", `Could not launch: ${error.message}`, true); }
+      finally { busy = false; $("launch").disabled = !selectedInstance(); }
     }
 
     async function loadProfile(user) {
@@ -806,31 +852,25 @@
             updatedAt: serverTimestamp()
           }, { merge: true });
         }
-        instances = instanceSnap.docs.map((item) => {
+        const legacyAccountDownloads = Array.isArray(profileData.installedMods)
+          ? profileData.installedMods.filter(id => MOD_CATALOG.some(mod => mod.id === id)) : [];
+        instances = instanceSnap.docs.map(item => {
           const data = item.data();
-          return { id: item.id, ...data, mods: normalizeMods(data.mods), character: normalizeCharacter(data.character) };
+          const downloads = Array.isArray(data.installedMods) ? data.installedMods.filter(id => MOD_CATALOG.some(mod => mod.id === id))
+            : (data.type === "mangomod" ? legacyAccountDownloads : []);
+          return { id: item.id, ...data, installedMods: downloads, mods: normalizeMods(data.mods), character: normalizeCharacter(data.character) };
         });
-        const resetLegacyMods = !Array.isArray(profileData.installedMods);
-        if (Array.isArray(profileData.installedMods)) {
-          installedMods = new Set(profileData.installedMods.filter(id => MOD_CATALOG.some(mod => mod.id === id)));
-        } else {
-          // Downloads are explicit: do not infer/install every historically enabled mod.
-          // Old instances are safely reset to the new opt-in defaults because those
-          // old enabled flags did not prove that the user had downloaded a mod package.
-          installedMods = new Set();
-          for (const instance of instances.filter(item => item.type === "mangomod")) {
-            instance.mods = normalizeMods({});
-            await setDoc(instanceRef(instance.id), { mods: instance.mods, updatedAt: serverTimestamp() }, { merge: true });
-          }
-          await setDoc(profileRef, { installedMods: [], updatedAt: serverTimestamp() }, { merge: true });
-        }
-        // Persist new defaults and migrate the old ctrlShitLock typo without recreating instances.
-        for (const item of instanceSnap.docs) {
-          const normalized = resetLegacyMods ? normalizeMods({}) : normalizeMods(item.data().mods);
-          const character = normalizeCharacter(item.data().character);
-          if (JSON.stringify(item.data().mods || {}) !== JSON.stringify(normalized) || JSON.stringify(item.data().character || {}) !== JSON.stringify(character)) {
-            await setDoc(instanceRef(item.id), { mods: normalized, character, updatedAt: serverTimestamp() }, { merge: true });
-          }
+        installedMods = getInstalledFor(instances.find(item => item.id === normalizedSelectedId));
+        // Migrate old account-global downloads to the user's existing instances without auto-installing anything new.
+        for (const item of instances) {
+          const raw = instanceSnap.docs.find(docSnap => docSnap.id === item.id)?.data() || {};
+          const normalized = normalizeMods(raw.mods);
+          const character = normalizeCharacter(raw.character);
+          const update = {};
+          if (!Array.isArray(raw.installedMods)) update.installedMods = item.installedMods;
+          if (JSON.stringify(raw.mods || {}) !== JSON.stringify(normalized)) update.mods = normalized;
+          if (JSON.stringify(raw.character || {}) !== JSON.stringify(character)) update.character = character;
+          if (Object.keys(update).length) await setDoc(instanceRef(item.id), { ...update, updatedAt: serverTimestamp() }, { merge: true });
         }
 
         if (!instances.length) {
@@ -891,6 +931,15 @@
       if (action === "delete") await deleteInstance(id);
     });
 
+    const instanceTypeSelect = $("new-instance-type");
+    const instanceVersionSelect = $("new-instance-version");
+    function syncOnlineInstanceType() {
+      const online = instanceVersionSelect.value === "0.2-online";
+      instanceTypeSelect.querySelector('option[value="vanilla"]').disabled = online;
+      if (online) instanceTypeSelect.value = "mangomod";
+    }
+    instanceVersionSelect.addEventListener("change", syncOnlineInstanceType);
+    syncOnlineInstanceType();
     $("create-instance-button").addEventListener("click", () => {
       if (instances.length >= MAX_INSTANCES) return;
       $("new-instance-name").value = instances.length === 0 ? "My CityRush" : `CityRush ${instances.length + 1}`;
@@ -906,6 +955,7 @@
         await addInstanceRecord($("new-instance-name").value, $("new-instance-type").value, $("new-instance-version").value, MOD_DEFAULTS);
         $("create-instance-dialog").close();
         $("create-instance-form").reset();
+        syncOnlineInstanceType();
       } catch (error) {
         console.error(error);
         setStatus("app-status", error.message, true);
@@ -1058,6 +1108,18 @@
     $("hide-gamebar").addEventListener("click", hideGamebar);
     setupModLibraryButtons();
     ensureMixinServiceWorker().catch(error => console.warn("[CityRush] Mod runtime will initialize when needed:", error.message));
+    $("online-save").addEventListener("click", async () => {
+      const active = selectedInstance();
+      if (!active || active.version !== "0.2-online" || active.type !== "mangomod") return;
+      const serverUrl = $("online-server-url").value.trim().replace(/\/$/, "");
+      const roomCode = $("online-room-code").value.trim().slice(0, 24) || "lobby";
+      const playerName = $("online-player-name").value.trim().slice(0, 20) || currentUser?.displayName || "Player";
+      if (serverUrl) { try { const parsed = new URL(serverUrl); if (!["https:","wss:"].includes(parsed.protocol)) throw new Error("Use an HTTPS Render URL or WSS address."); } catch (error) { setStatus("app-status", `Invalid server URL: ${error.message}`, true); return; } }
+      Object.assign(active, { onlineServerUrl: serverUrl, onlineRoomCode: roomCode, onlinePlayerName: playerName });
+      try { await setDoc(instanceRef(active.id), { onlineServerUrl: serverUrl, onlineRoomCode: roomCode, onlinePlayerName: playerName, updatedAt: serverTimestamp() }, { merge: true }); setStatus("app-status", "Online server settings saved to this instance."); }
+      catch (error) { console.error(error); setStatus("app-status", `Could not save online settings: ${error.message}`, true); }
+    });
+    $("mod-search").addEventListener("input", applyModSearch);
     $("launch").addEventListener("click", launchGame);
     $("signout").addEventListener("click", async () => {
       try { $("game-frame").src = "about:blank"; await signOut(auth); showAuth(); }

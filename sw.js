@@ -2,8 +2,9 @@
 const ROOT = new URL("./", self.registration.scope);
 const MOD_CACHE = "cityrush-mod-library-v1";
 const GAME_CONFIGS = {
-  "0.1": { path: new URL("game-versions/CityRush-v0.1/CityRush-v0.01.html", ROOT).pathname, source: "game-versions/CityRush-v0.1/CityRush-v0.01.html", patch: "mixin-patches/cityrush-v0.1-runtime.json", modPrefix: new URL("game-versions/CityRush-v0.1/mods/", ROOT).pathname },
-  "0.2": { path: new URL("game-versions/CityRush-v0.2/CityRush-v0.02.html", ROOT).pathname, source: "game-versions/CityRush-v0.2/CityRush-v0.02.html", patch: "mixin-patches/cityrush-v0.2-runtime.json", modPrefix: new URL("game-versions/CityRush-v0.2/mods/", ROOT).pathname }
+  "0.1": { path: new URL("game-versions/CityRush-v0.1/CityRush-v0.01.html", ROOT).pathname, source: "game-versions/CityRush-v0.1/CityRush-v0.01.html", patch: "mixin-patches/cityrush-v0.1-runtime.json", patchVersion: "0.1", modPrefix: new URL("game-versions/CityRush-v0.1/mods/", ROOT).pathname },
+  "0.2": { path: new URL("game-versions/CityRush-v0.2/CityRush-v0.02.html", ROOT).pathname, source: "game-versions/CityRush-v0.2/CityRush-v0.02.html", patch: "mixin-patches/cityrush-v0.2-runtime.json", patchVersion: "0.2", modPrefix: new URL("game-versions/CityRush-v0.2/mods/", ROOT).pathname },
+  "0.2-online": { path: new URL("game-versions/CityRush-v0.2-Online/CityRush-v0.02-Online.html", ROOT).pathname, source: "game-versions/CityRush-v0.2-Online/CityRush-v0.02-Online.html", patch: "mixin-patches/cityrush-v0.2-runtime.json", patchVersion: "0.2", modPrefix: new URL("game-versions/CityRush-v0.2-Online/mods/", ROOT).pathname }
 };
 self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
@@ -14,7 +15,7 @@ async function createMangoRuntime(config) {
   if(!patchResponse.ok)throw new Error(`Runtime patch request failed (${patchResponse.status}).`);
   const [base,patch]=await Promise.all([baseResponse.text(),patchResponse.json()]);
   if(patch.format!=="cityrush-runtime-mixin-patch-v1")throw new Error("Unsupported runtime mixin patch format.");
-  if(patch.gameVersion!==config.source.match(/CityRush-v([0-9.]+)/)?.[1])throw new Error("Runtime patch version mismatch.");
+  if(patch.gameVersion!==config.patchVersion)throw new Error("Runtime patch version mismatch.");
   if(await sha256(base)!==patch.baseSha256)throw new Error("Clean game source hash mismatch; refusing to alter the original game.");
   const lines=base.split("\n");
   for(const op of [...patch.operations].sort((a,b)=>b.start-a.start)){
